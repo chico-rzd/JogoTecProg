@@ -20,8 +20,9 @@ namespace Entidades {
             void atualizarFigura();
             void integrarPosicao();
             void aplicarFisica();
-        
-        public:
+
+            
+            public:
             Entidade();
             Entidade(float x_, float y_, std::ostream* buff);
             virtual ~Entidade();
@@ -29,13 +30,15 @@ namespace Entidades {
             virtual void executar() = 0;
             virtual void salvar() = 0;
             
-        public:
+            public:
             
             void setPosicaoX(float xP);
             void setPosicaoY(float yP);
             float getPosicaoX() const;
             float getPosicaoY() const;
             
+            void pousar(float yTopo);
+            void baterCabeca(float yBase);
             virtual sf::FloatRect getLimitesEntidade() const;
     };
 }

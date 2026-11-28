@@ -17,7 +17,7 @@ Personagens::Jogador::Jogador() : Personagem(), pontos(0), velocidade(250.0f), f
     criarFigura(Estilos::VERMELHO);
 }
 
-Personagens::Jogador::Jogador(float x_, float y_, Movimento::Controles control, Estilos::Cores corJog) : Personagem(x_, y_, 10), pontos(0), velocidade(250.0f), fatorVelocidade(1.0f), tempoInvulneravel(0.0f), controles(control), corJogador(corJog)
+Personagens::Jogador::Jogador(float x_, float y_, Movimento::Controles control, Estilos::Cores corJog) : Personagem(x_, y_, 3), pontos(0), velocidade(250.0f), fatorVelocidade(1.0f), tempoInvulneravel(0.0f), controles(control), corJogador(corJog), morto(false)
 {
     criarFigura(corJog);
 }
@@ -184,21 +184,6 @@ void Personagens::Jogador::tentarPular(){
         vetorVelocidade.y = -800.0f;
         naPlataforma = false;
     }
-}
-void Personagens::Jogador::pousar(float yTopo)
-{
-    sf::FloatRect limites = getLimitesEntidade();
-    y += yTopo - (limites.top + limites.height);
-    vetorVelocidade.y = 0.0f;
-    naPlataforma = true;
-    atualizarFigura();
-}
-
-void Personagens::Jogador::baterCabeca(float yBase)
-{
-    y += yBase - getLimitesEntidade().top;
-    if(vetorVelocidade.y < 0.0f) vetorVelocidade.y = 0.0f;
-    atualizarFigura();
 }
 
 sf::FloatRect Personagens::Jogador::getLimitesEntidade() const

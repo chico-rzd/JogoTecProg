@@ -50,4 +50,22 @@ sf::FloatRect Entidade::getLimitesEntidade() const {
         return pFigura->getGlobalBounds();
     return sf::FloatRect(x, y, 0.0f, 0.0f);
 }
+void Entidade::pousar(float yTopo){
+
+    sf::FloatRect limites = getLimitesEntidade();
+    y += yTopo - (limites.top + limites.height);
+    vetorVelocidade.y = 0.0f;
+    naPlataforma = true;
+    atualizarFigura();
+}
+
+void Entidade::baterCabeca(float yBase){
+    
+    y += yBase - getLimitesEntidade().top;
+
+    if(vetorVelocidade.y < 0.0f)
+        vetorVelocidade.y = 0.0f;
+    atualizarFigura();
+}
+
 }

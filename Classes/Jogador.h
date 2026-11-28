@@ -35,9 +35,7 @@ namespace Entidades {
                 void mover();
                 void morrer();
                 int retornaIdJog();//tirar
-
-                void pousar(float yTopo);          
-                void baterCabeca(float yBase);     
+                     
                 void setLentidao(float fator);     
                 void sofrerDano(short int dano); 
                 

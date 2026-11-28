@@ -1,5 +1,6 @@
 #include "Plataforma.h"
 #include "Jogador.h"
+#include "Entidade.h"
 #include <SFML/Graphics.hpp>
 
 static const char* const caminhoPlataforma = "assets/ground_cortado.png";
