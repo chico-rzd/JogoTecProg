@@ -16,7 +16,9 @@ Menu::Menu(Jogo* pJogo) : Ente(), pJog(pJogo), selecionada(0),
     }
 
 
-    fonte.loadFromFile("assets/ALGER.TTF");
+    if(!fonte.loadFromFile("assets/ALGER.TTF")){
+        throw std::runtime_error("Erro ao carregar a fonte assets/ALGER.TTF");
+    }
     adicionarOpcao("1 Jogador");
     adicionarOpcao("2 Jogadores");
     //adicionarOpcao("Dia");

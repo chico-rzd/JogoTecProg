@@ -9,7 +9,9 @@ Jogo::Jogo() : pJogador1(NULL), pJogador2(NULL), pFase(NULL), pMenu(NULL), tempo
     Entidades::Ente::setGG(&GG);
     pMenu = new Entidades::Menu(this);
 
-    fonteGameOver.loadFromFile("assets/ALGER.TTF");   
+    if(!fonteGameOver.loadFromFile("assets/ALGER.TTF")){
+        throw std::runtime_error("Erro ao carregar a fonte: assets/ALGER.TTF"); 
+    }   
     textoGameOver.setFont(fonteGameOver);
     textoGameOver.setString("GAME OVER");
     textoGameOver.setCharacterSize(60);
