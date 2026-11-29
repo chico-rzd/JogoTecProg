@@ -45,7 +45,7 @@ namespace Fases
     {
         const int n = MIN_INI + std::rand() % (MAX_INI - MIN_INI + 1);
 
-        for(int i = 0; i < n; i++)
+        for(int i = 0; i < n; i++) //cada inimigo nasce a 80px do anterior 
         {
             float x = 400.0f + i * 80.0f;
 

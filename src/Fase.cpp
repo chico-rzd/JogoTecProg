@@ -68,15 +68,15 @@ namespace Fases
     void Fase::criarPlataformas()
     {
         incluirPlataforma(0.0f, 180.0f, 1020.0f, 48.0f);
-        incluirPlataforma(200.0f, 360.0f, 1200.0f, 48.0f);
+        incluirPlataforma(200.0f, 360.0f, 1200.0f, 48.0f, true);
         // incluirPlataforma(0.0f, 652.0f, 1288.0f, 48.0f);
         //incluirPlataforma(250.0f, 480.0f, 276.0f, 48.0f);
         //incluirPlataforma(715.0f, 480.0f, 276.0f, 48.0f);
     }
 
-    void Fase::incluirPlataforma(float x, float y, float largura, float altura)
+    void Fase::incluirPlataforma(float x, float y, float largura, float altura, bool fragilidade)
     {
-        Obstaculos::Plataforma* pPlat = new Obstaculos::Plataforma(x, y, largura, altura);
+        Obstaculos::Plataforma* pPlat = new Obstaculos::Plataforma(x, y, largura, altura, fragilidade);
 
         lista_ents->incluir(pPlat);
         GC->incluirObstaculo(pPlat);

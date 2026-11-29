@@ -131,7 +131,7 @@ void Gerenciador_Colisoes::tratarColisaoChao(Entidades::Personagens::Jogador* pJ
                 && limitesJogador.left < limitesChao.left + limitesChao.width;
 
     if(dentroX && pes >= limitesChao.top){
-        pJog->pousar(limitesChao.top);
+        pJog->pousar(limitesChao.top); // pes >= topo do chao ve se o jogador tocou ou afundou no chao. Se sim, ent o jogador pousa
     }
 }
 

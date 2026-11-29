@@ -31,7 +31,7 @@ namespace Fases
             void criarPlataformas();
             void criarCenario();
             void criarChao();
-            void incluirPlataforma(float x, float y, float largura, float altura);
+            void incluirPlataforma(float x, float y, float largura, float altura, bool fragilidade = false);
 
             virtual void criarInimigos() = 0;
             virtual void criarObstaculos() = 0;
