@@ -2,7 +2,7 @@
 
 namespace Fases
 {
-    Dia::Dia() : Fase(), maxInimMedios(5), pCachorro(NULL), pPoca(NULL), pRoseira(NULL)
+    Dia::Dia() : Fase(), maxInimMedios(5), pCachorro(NULL), pPoca(NULL), pRoseira(NULL), pGatao(NULL)
     {
         inicializar();      
         criarInimigos();
@@ -14,6 +14,7 @@ namespace Fases
     void Dia::criarInimigos()
     {
         criarInimMedios();
+        //criarInimDificeis();
     }
 
     void Dia::criarObstaculos()
@@ -24,10 +25,18 @@ namespace Fases
 
     void Dia::criarInimMedios() 
     {   
-        pCachorro = new Entidades::Personagens::Cachorro(900.0f, 532.0f, 500.0f, 900.0f, 180.0f, 1, 2);
+        pCachorro = new Entidades::Personagens::Cachorro(900.0f, 552.0f, 500.0f, 900.0f, 180.0f, 1, 2);
         lista_ents->incluir(pCachorro);
         GC->incluirInimigo(pCachorro);
+
     }
+
+    /*void Dia::criarInimDificeis()
+    {
+        pGatao = new Entidades::Personagens::Gatao(500.0f, 464.0f, 500.0f, 800.0f,180.0f, 1, 4);
+        lista_ents->incluir(pGatao);
+        GC->incluirInimigo(pGatao);
+    }*/
 
     void Dia::criarObstMedios() 
     {

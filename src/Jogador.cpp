@@ -17,7 +17,7 @@ Personagens::Jogador::Jogador() : Personagem(), pontos(0), velocidade(250.0f), f
     criarFigura(Estilos::VERMELHO);
 }
 
-Personagens::Jogador::Jogador(float x_, float y_, Movimento::Controles control, Estilos::Cores corJog) : Personagem(x_, y_, 3), pontos(0), velocidade(250.0f), fatorVelocidade(1.0f), tempoInvulneravel(0.0f), controles(control), corJogador(corJog), morto(false)
+Personagens::Jogador::Jogador(float x_, float y_, Movimento::Controles control, Estilos::Cores corJog) : Personagem(x_, y_, 7), pontos(0), velocidade(250.0f), fatorVelocidade(1.0f), tempoInvulneravel(0.0f), controles(control), corJogador(corJog), morto(false)
 {
     criarFigura(corJog);
 }

@@ -1,18 +1,19 @@
 #include "Gatao.h"
 #include <cmath>
 #include <SFML/Graphics.hpp>
+#include "Gerenciador_Grafico.h"
 
 namespace Entidades
 {
 
-    Personagens::Gatao::Gatao(float posX, float posY, float limE, float limD, float vel, int dirc, int n_mal = 4)
+    Personagens::Gatao::Gatao(float posX, float posY, float limE, float limD, float vel, int dirc, int n_mal)
     : Inimigo(posX, posY, limE, limD, vel, dirc, n_mal), pJogador(NULL)
 
     {   
         carregaImagem("assets/gatao.png");
 
         if(pFigura)
-        pFigura->setSize(sf::Vector2f(180.0f, 180.0f));
+        pFigura->setSize(sf::Vector2f(280.0f, 280.0f));
 
         atualizarFigura();
     }
@@ -34,9 +35,28 @@ namespace Entidades
         
     }
 
-    void Personagens::Gatao::mover() // A fazer: Objetivo: Perseguir o jogador quando entra na area de alcance
+    void Personagens::Gatao::perseguir(Personagens::Jogador* p)
     {
-       
+
+    }
+
+    void Personagens::Gatao::mover() 
+    {
+        x += velocidade * direcao * pGG->getDeltaTempo();
+
+        if (x >= lim_direita)
+        {
+            x = lim_direita;
+            direcao = -1;
+        }
+        else if (x <= lim_esquerda)
+        {
+            x = lim_esquerda;
+            direcao = 1;
+        }
+
+        atualizarFigura();
+
     }
 
     void Personagens::Gatao::executar() // A fazer
