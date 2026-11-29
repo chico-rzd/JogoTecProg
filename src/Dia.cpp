@@ -1,6 +1,6 @@
 #include "Dia.h"
 const int MIN_INI = 3;
-const int MAX_INI = 3;
+const int MAX_INI = 4;
 
 namespace Fases
 {
