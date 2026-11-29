@@ -32,9 +32,9 @@ void Plataforma::obstaculizar(Entidades::Personagens::Jogador* pJogador)
         float centroYPlat = bPlat.top + bPlat.height / 2.0f;
         
         if(centroYJog < centroYPlat)
-        pJogador->pousar(bPlat.top);
+            pJogador->pousar(bPlat.top);
         else
-        pJogador->baterCabeca(bPlat.top + bPlat.height);
+            pJogador->baterCabeca(bPlat.top + bPlat.height);
     }
     else 
     {

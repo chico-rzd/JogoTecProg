@@ -219,11 +219,8 @@ void Personagens::Jogador::sofrerDano(short int dano)
 
     std::cout << "Levou dano! Vidas: " << num_vidas << std::endl;
 
-    *this -= dano;
-    tempoInvulneravel = 1.0f;
-
     if(num_vidas <= 0)
-    morrer();
+        morrer();
 
 }
 
