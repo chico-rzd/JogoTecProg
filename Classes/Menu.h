@@ -1,18 +1,30 @@
 #pragma once
 #include "Ente.h"
+#include <SFML/Graphics.hpp>
+#include <vector>
 
-namespace Principal { class Jogo; }
+class Jogo;
 
 namespace Entidades {
 
-class Menu : public Entidades::Ente {
+    class Menu : public Ente
+    {
+        private:
+            Jogo* pJog;
+            sf::Font fonte;
+            std::vector<sf::Text> opcoes;
+            int selecionada;
+            bool cimaAntes;
+            bool baixoAntes;
+            bool enterAntes;
 
-    private:
-        Principal::Jogo* pJogo;
-    
-    public:
-        Menu();
-        ~Menu();
-        void executar();
-};
+            void adicionarOpcao(const char* texto);
+            void atualizarCores();
+            void tratarEntrada();
+
+        public:
+            Menu(Jogo* pJogo);
+            ~Menu();
+            void executar();
+    };
 }

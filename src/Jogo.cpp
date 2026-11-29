@@ -4,56 +4,117 @@
 #include "Dia.h"
 #include "Gerenciador_Grafico.h"
 
-Jogo::Jogo(int numJogadores) : pJogador1(NULL), pJogador2(NULL), /*pChao(NULL)*/ pFase(NULL)
+Jogo::Jogo() : pJogador1(NULL), pJogador2(NULL), pFase(NULL), pMenu(NULL), tempoGameOver(0.0f), gameOver(false)
 {
     Entidades::Ente::setGG(&GG);
+    pMenu = new Entidades::Menu(this);
+
+    fonteGameOver.loadFromFile("assets/ALGER.TTF");   
+    textoGameOver.setFont(fonteGameOver);
+    textoGameOver.setString("GAME OVER");
+    textoGameOver.setCharacterSize(60);
+    textoGameOver.setFillColor(sf::Color::Red);
+    textoGameOver.setCharacterSize(100);
+    textoGameOver.setPosition(400.0f,300.0f);
+
+}
+
+Jogo::~Jogo()
+{
+    if(pMenu)
+    {
+        delete pMenu;
+        pMenu = NULL;
+    }
+    if(pFase)
+    {
+        delete pFase;
+        pFase = NULL;
+    }
+    if(pJogador1)
+    {
+        delete pJogador1;
+        pJogador1 = NULL;
+    }
+    if(pJogador2)
+    {
+        delete pJogador2;
+        pJogador2 = NULL;
+    }
+}
+
+void Jogo::iniciarFase(int numJogadores)
+{
+    gameOver = false;
+    tempoGameOver = 0.0f;
+
     pFase = new Fases::Dia();
-    
+
     Movimento::Controles controles_WASD = {Movimento::Tecla_W, Movimento::Tecla_S, Movimento::Tecla_A, Movimento::Tecla_D};
     pJogador1 = new Entidades::Personagens::Jogador(30.0f, 50.0f, controles_WASD, Estilos::VERMELHO);
     pFase->incluirJogador(pJogador1);
-    
+
     if(numJogadores == 2)
     {
         Movimento::Controles controles_setas = {Movimento::Seta_cima, Movimento::Seta_baixo, Movimento::Seta_esquerda, Movimento::Seta_direita};
         pJogador2 = new Entidades::Personagens::Jogador(200.0f, 50.0f, controles_setas, Estilos::PRETO);
         pFase->incluirJogador(pJogador2);
     }
-    
 }
 
-Jogo::~Jogo(){
-
-    if(pFase)
-    { delete pFase;
-      pFase = NULL; 
-    }
-    if(pJogador1){
-        delete pJogador1;
-        pJogador1 = NULL;
-    }
-    if(pJogador2){
-        delete pJogador2;
-        pJogador2 = NULL;
-    }
+bool Jogo::todosMortos() const
+{
     
+    bool vivo1 = (pJogador1 != NULL && !pJogador1->estaMorto());
+    bool vivo2 = (pJogador2 != NULL && !pJogador2->estaMorto());
+    return !vivo1 && !vivo2;
+
 }
 
-void Jogo::executar(){
+void Jogo::encerrarFase()
+{
+    delete pFase;     pFase = NULL;
+    delete pJogador1; pJogador1 = NULL;
+    delete pJogador2; pJogador2 = NULL;   
+}
 
+void Jogo::sair() { GG.fecharJanela(); }
+
+void Jogo::executar()
+{
     while(GG.JanelaAberta())
     {
         GG.atualizaDeltaTempo();
-
         GG.trataEventos();
-
         GG.limparJanela();
 
-        if(pFase){
-            pFase->executar();
-        }
-        
-        GG.mostrarConteudoJanela();
-    }    
-}
+    if(pFase)
+    {
+        pFase->executar();
 
+        if(!gameOver && todosMortos())
+        {
+            gameOver = true;
+            tempoGameOver = 3.0f; 
+        }
+
+        if(gameOver)
+        {
+            GG.desenharTexto(textoGameOver);
+            tempoGameOver -= GG.getDeltaTempo();
+
+            if(tempoGameOver <= 0.0f)
+            {
+                gameOver = false;
+                encerrarFase();      
+            }
+        }
+    }
+    else if(pMenu)
+
+        pMenu->executar();
+
+        GG.mostrarConteudoJanela();
+
+    }
+}

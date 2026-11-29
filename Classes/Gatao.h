@@ -25,7 +25,6 @@ namespace Entidades
                 
                 void danificar(Entidades::Personagens::Jogador* p);
                 void mover();
-                void perseguir(Entidades::Personagens::Jogador* p);
                 void executar();
                 void salvar();
 

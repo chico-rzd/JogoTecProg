@@ -34,6 +34,7 @@ namespace Entidades {
                 void salvar();
                 void mover();
                 void morrer();
+                bool estaMorto() const { return morto; }
                 int retornaIdJog();//tirar
                      
                 void setLentidao(float fator);     

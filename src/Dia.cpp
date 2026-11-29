@@ -14,7 +14,7 @@ namespace Fases
     void Dia::criarInimigos()
     {
         criarInimMedios();
-        //criarInimDificeis();
+        criarInimDificeis();
     }
 
     void Dia::criarObstaculos()
@@ -31,12 +31,12 @@ namespace Fases
 
     }
 
-    /*void Dia::criarInimDificeis()
+    void Dia::criarInimDificeis()
     {
         pGatao = new Entidades::Personagens::Gatao(500.0f, 464.0f, 500.0f, 800.0f,180.0f, 1, 4);
         lista_ents->incluir(pGatao);
         GC->incluirInimigo(pGatao);
-    }*/
+    }
 
     void Dia::criarObstMedios() 
     {

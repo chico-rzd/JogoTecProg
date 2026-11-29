@@ -2,6 +2,7 @@
 #include "Gerenciador_Grafico.h"
 #include "Fase.h"
 #include "Dia.h"
+#include "Menu.h"
 
 namespace Entidades {
     namespace Personagens {
@@ -21,11 +22,20 @@ class Jogo {
         Entidades::Personagens::Jogador* pJogador1;
         Entidades::Personagens::Jogador* pJogador2;
         Fases::Fase* pFase;
+        Entidades::Menu* pMenu;
+        float tempoGameOver;       
+        bool  gameOver;
+        sf::Font fonteGameOver;
+        sf::Text textoGameOver;
 
     public:
 
-        Jogo(int numJogadores = 1);
+        Jogo();
         ~Jogo();    
+        void iniciarFase(int numJogadores);
+        bool todosMortos() const;
+        void encerrarFase();
         void executar();
+        void sair();
 
 };  

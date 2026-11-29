@@ -11,13 +11,13 @@ namespace Fases
         private:
             const int maxInimMedios;
             Entidades::Personagens::Cachorro* pCachorro;
-            //Entidades::Personagens::Gatao* pGatao;
+            Entidades::Personagens::Gatao* pGatao;
             Obstaculos::Poca* pPoca;
             Obstaculos::Roseira* pRoseira;
 
         protected:
             void criarInimMedios();
-            //void criarInimDificeis();
+            void criarInimDificeis();
             void criarObstMedios();
             void criarObstDificeis();
             void criarInimigos();

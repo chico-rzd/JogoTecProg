@@ -32,6 +32,8 @@ class Gerenciador_Grafico{
         void limparJanela();
         void mostrarConteudoJanela();
         bool teclaPressionada(Movimento::Teclas t);
+        void desenharTexto(const sf::Text& texto);
+        void fecharJanela();
 
         sf::Texture& carregarTextura(const std::string& caminho, Texturas::Modo modo = Texturas::ESTICAR_FIGURA);
         

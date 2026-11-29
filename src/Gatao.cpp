@@ -24,7 +24,7 @@ namespace Entidades
     }
 
 
-    void Personagens::Gatao::danificar(Personagens::Jogador* p) // A fazer: Objetivo: tirar dois pontos do Jogador
+    void Personagens::Gatao::danificar(Personagens::Jogador* p) 
     {
         if(p == NULL){
         return;
@@ -33,11 +33,6 @@ namespace Entidades
         p->sofrerDano(nivel_maldade);
 
         
-    }
-
-    void Personagens::Gatao::perseguir(Personagens::Jogador* p)
-    {
-
     }
 
     void Personagens::Gatao::mover() 
