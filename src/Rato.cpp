@@ -12,7 +12,7 @@ namespace Entidades {
         carregaImagem("assets/rato.png");
 
         if(pFigura)
-            pFigura->setSize(sf::Vector2f(150.0f, 150.0f));
+            pFigura->setSize(sf::Vector2f(130.0f, 130.0f));
 
         atualizarFigura();
 

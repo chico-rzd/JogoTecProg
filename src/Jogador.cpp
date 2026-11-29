@@ -7,14 +7,14 @@
 
 namespace Entidades {
 
-Personagens::Jogador::Jogador() : Personagem(), pontos(0), velocidade(250.0f), fatorVelocidade(1.0f), tempoInvulneravel(0.0f), velocidadeEmpurrao(0.0f), corJogador(Estilos::VERMELHO), morto(false)
+Personagens::Jogador::Jogador() : Personagem(), pontos(0), velocidade(250.0f), fatorVelocidade(1.0f), tempoInvulneravel(0.0f), velocidadeEmpurrao(0.0f), corJogador(Estilos::PRETO), morto(false)
 {
     controles.cima      = Movimento::Tecla_W;
     controles.baixo     = Movimento::Tecla_S;
     controles.esquerda  = Movimento::Tecla_A;
     controles.direita   = Movimento::Tecla_D;
 
-    criarFigura(Estilos::VERMELHO);
+    criarFigura(Estilos::PRETO);
 }
 
 Personagens::Jogador::Jogador(float x_, float y_, Movimento::Controles control, Estilos::Cores corJog) : Personagem(x_, y_, 7), pontos(0), velocidade(250.0f), fatorVelocidade(1.0f), tempoInvulneravel(0.0f), controles(control), corJogador(corJog), morto(false)
@@ -117,10 +117,10 @@ void Personagens::Jogador::morrer()
         switch (corJogador)
         {
             case Estilos::PRETO:
-            arquivo = "assets/jogador2morto.png";
+            arquivo = "assets/jogador1morto.png";
             break;
             case Estilos::VERMELHO:
-            arquivo = "assets/jogadormorto.png";
+            arquivo = "assets/jogador2morto.png";
             break;
         
             default:
@@ -131,7 +131,7 @@ void Personagens::Jogador::morrer()
         carregaImagem(arquivo);
 
         if(pFigura)
-        pFigura->setSize(sf::Vector2f(200.0f, 200.0f));
+        pFigura->setSize(sf::Vector2f(80.0f, 80.0f));
     
         atualizarFigura();
 
@@ -159,7 +159,7 @@ void Personagens::Jogador::criarFigura(Estilos::Cores cor){
     carregaImagem(arquivo);
 
     if(pFigura)
-    pFigura->setSize(sf::Vector2f(200.0f, 200.0f));
+    pFigura->setSize(sf::Vector2f(100.0f, 100.0f));
     
     atualizarFigura();
 }
@@ -190,8 +190,8 @@ sf::FloatRect Personagens::Jogador::getLimitesEntidade() const
 {
     const float margemX = 0.15f;
     const float margemY = 0.20f;
-    const float proporcaoLargura = 0.62f;
-    const float proporcaoAltura = 0.40f;
+    const float proporcaoLargura = 0.80f;
+    const float proporcaoAltura = 0.75f;
 
     sf::FloatRect figura = Entidade::getLimitesEntidade();
 

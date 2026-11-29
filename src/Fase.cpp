@@ -1,5 +1,10 @@
 #include "Fase.h"
 #include "Chao.h"
+#include <cstdlib>
+
+const int MIN_INI = 3;
+const int MAX_INI = 4;
+
 
 namespace Fases
 {
@@ -47,15 +52,22 @@ namespace Fases
 
     void Fase::criarInimFaceis()
     {
-        pRato = new Entidades::Personagens::Rato(600.0f, 112.0f, 500.0f, 900.0f, 180.0f, 1, 1);
+        const int n = MIN_INI + std::rand() % (MAX_INI - MIN_INI + 1);
 
-        lista_ents->incluir(pRato);
-        GC->incluirInimigo(pRato);
+        for(int i = 0; i < n; i++){
+
+            float x = 370.0f + i * 50.0f;
+
+            pRato = new Entidades::Personagens::Rato(x, 120.0f, x - 30.0f, x + 150.0f, 100.0f, 1, 1);
+            lista_ents->incluir(pRato);
+            GC->incluirInimigo(pRato);
+
+        }
     }
 
     void Fase::criarPlataformas()
     {
-        incluirPlataforma(0.0f, 180.0f, 1000.0f, 48.0f);
+        incluirPlataforma(0.0f, 180.0f, 1020.0f, 48.0f);
         incluirPlataforma(200.0f, 360.0f, 1200.0f, 48.0f);
         // incluirPlataforma(0.0f, 652.0f, 1288.0f, 48.0f);
         //incluirPlataforma(250.0f, 480.0f, 276.0f, 48.0f);

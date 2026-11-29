@@ -1,4 +1,6 @@
 #include "Dia.h"
+const int MIN_INI = 3;
+const int MAX_INI = 3;
 
 namespace Fases
 {
@@ -25,29 +27,44 @@ namespace Fases
 
     void Dia::criarInimMedios() 
     {   
-        pCachorro = new Entidades::Personagens::Cachorro(900.0f, 552.0f, 500.0f, 900.0f, 180.0f, 1, 2);
-        lista_ents->incluir(pCachorro);
-        GC->incluirInimigo(pCachorro);
+        const int n = MIN_INI + std::rand() % (MAX_INI - MIN_INI + 1);
+
+        for(int i = 0; i < n; i++)
+        {
+            float x = 400.0f + i * 80.0f;
+
+            pCachorro = new Entidades::Personagens::Cachorro(x, 550.0f, x - 50.0f, x + 150.0f, 100.0f, 1, 2);
+            lista_ents->incluir(pCachorro);
+            GC->incluirInimigo(pCachorro);
+
+        }
 
     }
 
     void Dia::criarInimDificeis()
     {
-        pGatao = new Entidades::Personagens::Gatao(500.0f, 464.0f, 500.0f, 800.0f,180.0f, 1, 4);
-        lista_ents->incluir(pGatao);
-        GC->incluirInimigo(pGatao);
+        const int n = MIN_INI + std::rand() % (MAX_INI - MIN_INI + 1);
+
+        for(int i = 0; i < n; i++)
+        {
+            float x = 400.0f + i * 80.0f;
+
+            pGatao = new Entidades::Personagens::Gatao(x, 530.0f, x - 50.0f, x + 150.0f, 120.0f, 1, 4);
+            lista_ents->incluir(pGatao);
+            GC->incluirInimigo(pGatao);
+        }
     }
 
     void Dia::criarObstMedios() 
     {
-        pPoca = new Obstaculos::Poca(600.0f, 344.0f, 1); //colocar algum N inteiro na criação da Poca altera o quanto de dano é causado
+        pPoca = new Obstaculos::Poca(600.0f, 350.0f, 1); //colocar algum N inteiro na criação da Poca altera o quanto de dano é causado
         lista_ents->incluir(pPoca);
         GC->incluirObstaculo(pPoca);
         
     }   
     void Dia::criarObstDificeis()
     {
-        pRoseira = new Obstaculos::Roseira(900.0f, 502.0f, 0);
+        pRoseira = new Obstaculos::Roseira(950.0f, 558.0f, 0);
         lista_ents->incluir(pRoseira);
         GC->incluirObstaculo(pRoseira);
     }

@@ -11,7 +11,7 @@ Personagens::Cachorro::Cachorro(float posX, float posY, float limE, float limD, 
     carregaImagem("assets/cachorro.png");
 
     if(pFigura)
-        pFigura->setSize(sf::Vector2f(100.0f, 100.0f));
+        pFigura->setSize(sf::Vector2f(110.0f, 110.0f));
 
     atualizarFigura();
 
@@ -64,8 +64,8 @@ sf::FloatRect Personagens::Cachorro::getLimitesEntidade() const
 {
     const float margemX = 0.15f;
     const float margemY = 0.20f;
-    const float proporcaoLargura = 0.62f;
-    const float proporcaoAltura = 0.40f;
+    const float proporcaoLargura = 0.80;
+    const float proporcaoAltura = 0.75f;
 
     sf::FloatRect figura = Entidade::getLimitesEntidade();
 

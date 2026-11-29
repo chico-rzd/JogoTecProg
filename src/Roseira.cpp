@@ -4,7 +4,7 @@ namespace Obstaculos {
 
     Roseira::Roseira(float x_, float y_, float dano) : Obstaculo(x_, y_), danosidade(dano) {
         danoso = true;
-        criaElementos(100.0f, 150.0f, "assets/roseira.png");
+        criaElementos(100.0f, 100.0f, "assets/roseira.png");
     } 
     Roseira::Roseira(float dano) : Obstaculo(), danosidade(dano) {
         danoso = true;

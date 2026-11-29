@@ -13,7 +13,7 @@ namespace Entidades
         carregaImagem("assets/gatao.png");
 
         if(pFigura)
-        pFigura->setSize(sf::Vector2f(280.0f, 280.0f));
+        pFigura->setSize(sf::Vector2f(130.0f, 130.0f));
 
         atualizarFigura();
     }
@@ -70,8 +70,8 @@ namespace Entidades
     {
         const float margemX = 0.15f;
         const float margemY = 0.20f;
-        const float proporcaoLargura = 0.62f;
-        const float proporcaoAltura = 0.40f;
+        const float proporcaoLargura = 0.80f;
+        const float proporcaoAltura = 0.75f;
 
         sf::FloatRect figura = Entidade::getLimitesEntidade();
 
