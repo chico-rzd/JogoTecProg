@@ -10,6 +10,7 @@
 #include <list>
 #include <set>
 
+namespace Entidades { class Chao; };
 
 namespace Gerenciadores
 {
@@ -23,12 +24,17 @@ namespace Gerenciadores
             Entidades::Personagens::Jogador* pJog1;
             Entidades::Personagens::Jogador* pJog2;
 
+            Entidades::Chao* pChao;
+
             const bool verificarColisao(Entidades::Entidade* pe1, Entidades::Entidade* pe2);
             void tratarColisoesJogObstaculos();
             void tratarColisoesJogObstaculos(Entidades::Personagens::Jogador* pJog);
             void tratarColisoesInimigos(Entidades::Personagens::Jogador* pJog);
             void tratarColisoesInimigos();
             void tratarColisoesProjeteis(Entidades::Personagens::Jogador* pJog);
+
+            void tratarColisaoChao(Entidades::Personagens::Jogador* pJog);
+            void tratarColisaoChao();
 
         public:
             Gerenciador_Colisoes();
@@ -38,6 +44,7 @@ namespace Gerenciadores
             void incluirObstaculo(Obstaculos::Obstaculo* po);
             void incluirProjetil(Entidades::NovelodeLa* pj);
             void incluirJogador(Entidades::Personagens::Jogador* pJog);
+            void incluirChao(Entidades::Chao* pC);
 
             void executar();
     };

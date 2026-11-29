@@ -1,9 +1,10 @@
 #include "Fase.h"
+#include "Chao.h"
 
 namespace Fases
 {
     Fase::Fase()
-        : Ente(), lista_ents(NULL), GC(NULL), pRato(NULL)
+        : Ente(), lista_ents(NULL), GC(NULL), pRato(NULL), pChao(NULL)
     {
         lista_ents = new Listas::ListaEntidades();
         GC = new Gerenciadores::Gerenciador_Colisoes();
@@ -20,20 +21,27 @@ namespace Fases
             delete GC;
             GC = NULL;
         }
+        if(pChao != NULL){
+            delete pChao;
+            pChao = NULL;
+        }
     }
 
     void Fase::inicializar()
     {
         criarCenario();
-        criarInimFaceis();
+        criarChao();
         criarPlataformas();
+        criarInimFaceis();
     }
 
     void Fase::executar()
     {
         lista_ents->executar();
+        pChao->executar();
         GC->executar();
         desenhar();
+        pChao->desenhar();
         lista_ents->desenharEntidades();
     }
 
@@ -49,7 +57,7 @@ namespace Fases
     {
         incluirPlataforma(0.0f, 180.0f, 1000.0f, 48.0f);
         incluirPlataforma(200.0f, 360.0f, 1200.0f, 48.0f);
-        incluirPlataforma(0.0f, 652.0f, 1288.0f, 48.0f);
+        // incluirPlataforma(0.0f, 652.0f, 1288.0f, 48.0f);
         //incluirPlataforma(250.0f, 480.0f, 276.0f, 48.0f);
         //incluirPlataforma(715.0f, 480.0f, 276.0f, 48.0f);
     }
@@ -75,6 +83,11 @@ namespace Fases
     {
         lista_ents->incluir(pJogador);
         GC->incluirJogador(pJogador);
+    }
+    void Fase::criarChao()
+    {
+        pChao = new Entidades::Chao(0.0f, 652.0f, 1288.0f, 48.0f);
+        GC->incluirChao(pChao);
     }
     
 }

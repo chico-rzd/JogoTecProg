@@ -11,6 +11,7 @@ namespace Entidades {
     namespace Personagens{
         class Jogador;
     }
+    class Chao;
 }
 namespace Fases
 {
@@ -21,7 +22,7 @@ namespace Fases
             Listas::ListaEntidades* lista_ents;
             Gerenciadores::Gerenciador_Colisoes* GC;
             Entidades::Personagens::Rato* pRato;
-            Obstaculos::Plataforma* pPlataforma;
+            Entidades::Chao* pChao;
 
         protected:
 
@@ -29,6 +30,7 @@ namespace Fases
             void criarInimFaceis();
             void criarPlataformas();
             void criarCenario();
+            void criarChao();
             void incluirPlataforma(float x, float y, float largura, float altura);
 
             virtual void criarInimigos() = 0;
