@@ -7,8 +7,7 @@ namespace Obstaculos {
     {            
         private:
             bool fragil;
-            float tempo; 
-
+        
         public:
             Plataforma();
             Plataforma(float x_, float y_, float largura_ = 100.0f, float altura_ = 100.0f, bool fragil = false);

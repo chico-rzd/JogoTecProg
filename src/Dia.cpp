@@ -64,7 +64,7 @@ namespace Fases
     }   
     void Dia::criarObstDificeis()
     {
-        pRoseira = new Obstaculos::Roseira(950.0f, 558.0f, 0);
+        pRoseira = new Obstaculos::Roseira(950.0f, 558.0f, 1);
         lista_ents->incluir(pRoseira);
         GC->incluirObstaculo(pRoseira);
     }

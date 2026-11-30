@@ -11,10 +11,10 @@ static const char* const caminhoPlataforma = "assets/ground_cortado.png";
 
 namespace Obstaculos {
 
-Plataforma::Plataforma() : Obstaculo(),fragil(false), tempo(0.0f) {
+Plataforma::Plataforma() : Obstaculo(),fragil(false) {
     criaElementos(100.0f, 100.0f, caminhoPlataforma, Texturas::REPETIR_FIGURA);
 }
-Plataforma::Plataforma(float x_, float y_, float largura_, float altura_, bool fragil_) : Obstaculo(x_, y_), fragil(fragil_), tempo(0.0f) {
+Plataforma::Plataforma(float x_, float y_, float largura_, float altura_, bool fragil_) : Obstaculo(x_, y_), fragil(fragil_) {
     criaElementos(largura_, altura_, caminhoPlataforma, Texturas::REPETIR_FIGURA);
 }
 

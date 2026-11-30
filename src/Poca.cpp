@@ -8,12 +8,12 @@ static const char* const caminhoPoca = "assets/poca_cortada.png";
 
 namespace Obstaculos {
 
-Poca::Poca(float x_, float y_, short int dano) : Obstaculo(x_, y_), danosidade(dano), tempo(0.0f)
+Poca::Poca(float x_, float y_, short int dano) : Obstaculo(x_, y_), danosidade(dano)
 {
     danoso = false;
     criaElementos(89.0f, 16.0f, caminhoPoca);
 }
-Poca::Poca(short int dano) : Obstaculo(), danosidade(dano), tempo(0.0f){
+Poca::Poca(short int dano) : Obstaculo(), danosidade(dano) {
     danoso = false; //qnd danoso é falso, a Poca so desacelera. Quando é true, desalacera + causa dano
     criaElementos(89.0f, 16.0f, caminhoPoca);
 

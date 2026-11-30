@@ -1,30 +1,57 @@
 #include "Roseira.h"
+#include "Gerenciador_Grafico.h"
+
+const float intervaloRoseira = 2.0f;
+const float alturaMaxima = 160.0f; //influencia na qntd de vida tirada
+const float crescimentoPx = 20.0f;
+const float alturaInicial = 100.0f;
+const float larguraInicial = 100.0f;
 
 namespace Obstaculos {
-
-    Roseira::Roseira(float x_, float y_, float dano) : Obstaculo(x_, y_), danosidade(dano) {
+    
+    Roseira::Roseira(float x_, float y_, short int dano) : Obstaculo(x_, y_), danosidade(dano) {
         danoso = true;
-        criaElementos(100.0f, 100.0f, "assets/roseira.png");
+        criaElementos(larguraInicial, alturaInicial, "assets/roseira.png");
     } 
     Roseira::Roseira(float dano) : Obstaculo(), danosidade(dano) {
         danoso = true;
-        criaElementos(100.0f, 150.0f, "assets/roseira.png");
+        criaElementos(larguraInicial, alturaInicial, "assets/roseira.png");
     } 
     Roseira::~Roseira() {}
 
-    float Roseira::getElasticidade() const{
+    float Roseira::getDano() const{
         return danosidade;
     }
-    void Roseira::setElasticidade(float dano) {
+    void Roseira::setDano(short int dano) {
         danosidade = dano;
     }
 
-    void Roseira::executar(){}
+    void Roseira::executar()
+    {
+        tempo += pGG->getDeltaTempo(); 
+
+        if(tempo < intervaloRoseira) return; 
+
+        tempo = 0; 
+
+        if(altura < alturaMaxima) { //crescimento
+            altura += crescimentoPx; //     se eu deixar so a altura subindo, a roseira sobe muito e desalinha
+            y -= crescimentoPx; // sobe p base continuar no mesmo lugar
+        }
+        else
+        {
+            y += altura - alturaInicial;
+            altura = alturaInicial;
+        }
+        danosidade = 1 + (altura - alturaInicial) / crescimentoPx; //aq aumenta o dano de acordo com o qnt a roseira cresceu
+        pFigura->setSize(sf::Vector2f(largura, altura));
+        atualizarFigura();
+
+    }
     void Roseira::obstaculizar(Entidades::Personagens::Jogador* pJogador) 
     {
         if(pJogador == NULL) return;
-        pJogador->sofrerDano(1);
-        std::cout << "vidas: " << pJogador->getVidas() << std::endl;
+        pJogador->sofrerDano(static_cast<short int>(danosidade));
     }   
     void Roseira::salvar() {}
 }
