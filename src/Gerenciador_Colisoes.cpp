@@ -119,26 +119,57 @@ void Gerenciador_Colisoes::tratarColisaoChao()
 
 void Gerenciador_Colisoes::tratarColisaoChao(Entidades::Personagens::Jogador* pJog)
 {
-    if(pChao == NULL || pJog == NULL) return;
+    apoiarNoChao(pJog);
+}
 
-    sf::FloatRect limitesJogador = pJog->getLimitesEntidade();
+void Gerenciador_Colisoes::apoiarNoChao(Entidades::Entidade* pE)
+{
+    if(pChao == NULL) return;
+
+    sf::FloatRect limitesEntidade = pE->getLimitesEntidade();
     sf::FloatRect limitesChao = pChao->getLimites();
 
-    float pes = limitesJogador.top + limitesJogador.height;
+    float pes = limitesEntidade.top + limitesEntidade.height;
 
-    //true se a hitbox do jogador se sobrepoe ao chao na horizontal (senao ele esta ao lado do chao e continua caindo)
-    bool dentroX = limitesJogador.left + limitesJogador.width >limitesChao.left 
-                && limitesJogador.left < limitesChao.left + limitesChao.width;
+    //true se a hitbox da entidade se sobrepoe ao chao na horizontal (senao ela esta ao lado do chao e continua caindo)
+    bool dentroX = limitesEntidade.left + limitesEntidade.width > limitesChao.left 
+                && limitesEntidade.left < limitesChao.left + limitesChao.width;
 
     if(dentroX && pes >= limitesChao.top){
-        pJog->pousar(limitesChao.top); // pes >= topo do chao ve se o jogador tocou ou afundou no chao. Se sim, ent o jogador pousa
+        pE->pousar(limitesChao.top); // pes >= topo do chao ve se a entidade tocou ou afundou no chao. Se sim, ent ela pousa
     }
+}
+
+void Gerenciador_Colisoes::apoiar(Entidades::Entidade* pE)
+{
+    if(pE == NULL || !pE->estaCaindo()) return;
+
+    apoiarNoChao(pE);
+
+    std::list<Obstaculos::Obstaculo*>::iterator it;
+
+    for(it = LOs.begin(); it != LOs.end(); ++it)
+        (*it)->apoiar(pE);
+}
+
+void Gerenciador_Colisoes::tratarApoios()
+{
+    std::vector<Entidades::Personagens::Inimigo*>::iterator itI;
+
+    for(itI = LIs.begin(); itI != LIs.end(); ++itI)
+        apoiar(*itI);
+
+    std::list<Obstaculos::Obstaculo*>::iterator itO;
+
+    for(itO = LOs.begin(); itO != LOs.end(); ++itO)
+        apoiar(*itO);
 }
 
 void Gerenciador_Colisoes::executar() 
 {
     tratarColisoesJogObstaculos();
     tratarColisaoChao();
+    tratarApoios();
     tratarColisoesInimigos();
 }
 
