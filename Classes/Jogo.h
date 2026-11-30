@@ -32,7 +32,7 @@ class Jogo {
 
         Jogo();
         ~Jogo();    
-        void iniciarFase(int numJogadores);
+        void iniciarFase(int numJogadores, int fase = 1);
         bool todosMortos() const;
         void encerrarFase();
         void executar();

@@ -46,13 +46,16 @@ Jogo::~Jogo()
     }
 }
 
-void Jogo::iniciarFase(int numJogadores)
-{
+void Jogo::iniciarFase(int numJogadores, int fase)
+{   
     gameOver = false;
     tempoGameOver = 0.0f;
 
-    pFase = new Fases::Dia();
-    // pFase = new Fases::Noite();
+    if(fase == 1) {
+        pFase = new Fases::Dia();
+    } else if(fase == 2) {
+        pFase = new Fases::Noite();
+    }
 
     Movimento::Controles controles_WASD = {Movimento::Tecla_W, Movimento::Tecla_S, Movimento::Tecla_A, Movimento::Tecla_D};
     pJogador1 = new Entidades::Personagens::Jogador(30.0f, 20.0f, controles_WASD, Estilos::PRETO);
