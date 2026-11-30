@@ -7,7 +7,6 @@ namespace Obstaculos {
     {
         private:
             short int danosidade;
-            float tempo;
 
         public:
             Poca(short int dano);

@@ -1,6 +1,6 @@
 #include "Cachorro.h"
 #include "Gerenciador_Grafico.h"
-#include <iostream>
+#include "Constantes.h"
 
 
 namespace Entidades {
@@ -11,7 +11,7 @@ Personagens::Cachorro::Cachorro(float posX, float posY, float limE, float limD, 
     carregaImagem("assets/cachorro.png");
 
     if(pFigura)
-        pFigura->setSize(sf::Vector2f(110.0f, 110.0f));
+        pFigura->setSize(sf::Vector2f(TAM_CACHORRO, TAM_CACHORRO));
 
     atualizarFigura();
 
@@ -47,6 +47,7 @@ void Personagens::Cachorro::mover()
         direcao = 1;
     }
 
+    gravitar();
     atualizarFigura();
 }
 

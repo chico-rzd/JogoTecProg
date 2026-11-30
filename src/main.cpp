@@ -1,13 +1,18 @@
 #include "Jogo.h"
-#include <iostream>
-#include <cstdlib>
 #include <time.h>
-
+#include <iostream>
 
 int main()
 {   
-    Jogo jogo;
-    jogo.executar();
+    srand(time(NULL));
+    
+    try {
+        Jogo jogo;
+        jogo.executar();
+    }
+    catch(const std::exception& e){
+        std::cerr << e.what() << '\n';
+    }
+    
     return 0;
-   
 }

@@ -6,16 +6,16 @@ namespace Obstaculos {
     class Roseira : public Obstaculo 
     {
         private:
-            float danosidade; //pensar em outro atributo
+            short int danosidade; 
             
         public:
             Roseira(float elast = 50);
-            Roseira(float x_, float y_, float elast = 50);
+            Roseira(float x_, float y_, short int dano = 1);
             ~Roseira(); 
         
         public:
-            float getElasticidade() const;
-            void setElasticidade(float elastico);
+            float getDano() const;
+            void setDano(short int dano);
             void executar();
             void obstaculizar(Entidades::Personagens::Jogador* pJogador);
             void salvar();

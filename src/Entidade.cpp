@@ -45,6 +45,16 @@ void Entidade::aplicarFisica(){ /* equação horária da velocidade v(t) = v0 + 
     vetorVelocidade.y += gravidade * pGG->getDeltaTempo();
     naPlataforma = false;
 }
+
+void Entidade::gravitar(){
+    aplicarFisica();
+    integrarPosicao();
+}
+
+bool Entidade::estaCaindo() const {
+    return vetorVelocidade.y > 0.0f;
+}
+
 sf::FloatRect Entidade::getLimitesEntidade() const {
     if(pFigura)
         return pFigura->getGlobalBounds();

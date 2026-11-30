@@ -2,6 +2,7 @@
 #include "Jogador.h"
 #include "Fase.h"
 #include "Dia.h"
+#include "Noite.h"
 #include "Gerenciador_Grafico.h"
 
 Jogo::Jogo() : pJogador1(NULL), pJogador2(NULL), pFase(NULL), pMenu(NULL), tempoGameOver(0.0f), gameOver(false)
@@ -9,7 +10,9 @@ Jogo::Jogo() : pJogador1(NULL), pJogador2(NULL), pFase(NULL), pMenu(NULL), tempo
     Entidades::Ente::setGG(&GG);
     pMenu = new Entidades::Menu(this);
 
-    fonteGameOver.loadFromFile("assets/ALGER.TTF");   
+    if(!fonteGameOver.loadFromFile("assets/ALGER.TTF")){
+        throw std::runtime_error("Erro ao carregar a fonte: assets/ALGER.TTF"); 
+    }   
     textoGameOver.setFont(fonteGameOver);
     textoGameOver.setString("GAME OVER");
     textoGameOver.setCharacterSize(60);
@@ -49,6 +52,7 @@ void Jogo::iniciarFase(int numJogadores)
     tempoGameOver = 0.0f;
 
     pFase = new Fases::Dia();
+    // pFase = new Fases::Noite();
 
     Movimento::Controles controles_WASD = {Movimento::Tecla_W, Movimento::Tecla_S, Movimento::Tecla_A, Movimento::Tecla_D};
     pJogador1 = new Entidades::Personagens::Jogador(30.0f, 20.0f, controles_WASD, Estilos::PRETO);

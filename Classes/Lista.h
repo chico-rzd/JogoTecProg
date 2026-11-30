@@ -1,13 +1,29 @@
 #pragma once
 #include <cstddef>
 #include <iostream>
-#include "Elemento.h"
 
 namespace Listas {
 
     template <class TL>
     class Lista {
         private:
+            template <class TE>
+            class Elemento {
+                private:
+                    Elemento<TE>* pProx;
+                    TE* pInfo;
+                
+                public:
+                    Elemento() : pProx(NULL), pInfo(NULL){}
+                    ~Elemento() { pProx = NULL; pInfo = NULL;}
+
+                    void setProx(Elemento<TE>* pE) { pProx = pE; }
+                    Elemento<TE>* getProx() const { return pProx; }
+
+                    void setInfo(TE* p) { pInfo = p; }
+                    TE* getInfo() const { return pInfo; }
+            };
+
             Elemento<TL>* pPrimeiro;
             Elemento<TL>* pUltimo;
             size_t tamanho;
@@ -22,7 +38,6 @@ namespace Listas {
             ~Lista();
 
             size_t getTamanho() const;
-            Elemento<TL>* getPrimeiro() const;
 
             void incluir(TL* p);
             void remover(TL* p);        // remove pela informacao
@@ -42,9 +57,6 @@ namespace Listas {
 
     template <class TL>
     size_t Lista<TL>::getTamanho() const { return tamanho; }
-
-    template <class TL>
-    Elemento<TL>* Lista<TL>::getPrimeiro() const { return pPrimeiro; }
 
     template <class TL>
     void Lista<TL>::incluir(TL* p)

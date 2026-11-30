@@ -4,8 +4,8 @@
 
 namespace Obstaculos {
 
-    Obstaculo::Obstaculo(float x_, float y_, std::ostream* bff) : Entidade(x_, y_, bff), danoso(false), largura(0), altura(0) {}
-    Obstaculo::Obstaculo() : Entidade(), danoso(false), largura(0), altura(0) {}
+    Obstaculo::Obstaculo(float x_, float y_, std::ostream* bff) : Entidade(x_, y_, bff), danoso(false), largura(0), altura(0), tempo(0.0f) {}
+    Obstaculo::Obstaculo() : Entidade(), danoso(false), largura(0), altura(0), tempo(0.0f){}
 
     Obstaculo::~Obstaculo() {
         danoso = false;
@@ -15,6 +15,7 @@ namespace Obstaculos {
     void Obstaculo::salvar() {}
     
     void Obstaculo::obstaculizar(Entidades::Personagens::Jogador* pJogador) {}
+    void Obstaculo::apoiar(Entidades::Entidade* pE) {}
     void Obstaculo::salvarDataBuffer() {}
 
     void Obstaculo::criaElementos(float largura_, float altura_, sf::Color cor){

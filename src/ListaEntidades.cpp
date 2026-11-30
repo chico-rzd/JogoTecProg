@@ -1,6 +1,7 @@
 #include <iostream>
 #include "ListaEntidades.h"
 #include "Entidade.h"
+#include "Lista.h"
 
 using namespace Listas;
 
@@ -36,9 +37,9 @@ void ListaEntidades::percorrer() // Otimizacao para chamar na fase
 
 void ListaEntidades::executar()
 {
-    for (Elemento<Entidades::Entidade>* p = LEs.getPrimeiro(); p != NULL; p = p->getProx())
+    for (size_t i = 0; i < LEs.getTamanho(); i++)
     {
-        Entidades::Entidade* pE = p->getInfo();
+        Entidades::Entidade* pE = LEs[static_cast<int>(i)];
         if (pE != NULL)
             pE->executar();
     }
@@ -46,9 +47,9 @@ void ListaEntidades::executar()
 
 void ListaEntidades::desenharEntidades()
 {
-    for (Elemento<Entidades::Entidade>* p = LEs.getPrimeiro(); p != NULL; p = p->getProx())
+    for (size_t i = 0; i < LEs.getTamanho(); i++)
     {
-        Entidades::Entidade* pE = p->getInfo();
+        Entidades::Entidade* pE = LEs[static_cast<int>(i)];
         if (pE != NULL)
             pE->desenhar();
     }

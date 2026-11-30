@@ -1,5 +1,6 @@
 #include <SFML\Graphics.hpp>
 #include "Rato.h"
+#include "Constantes.h"
 #include "Gerenciador_Grafico.h"
 
 namespace Entidades {
@@ -12,7 +13,7 @@ namespace Entidades {
         carregaImagem("assets/rato.png");
 
         if(pFigura)
-            pFigura->setSize(sf::Vector2f(130.0f, 130.0f));
+            pFigura->setSize(sf::Vector2f(TAM_RATO, TAM_RATO));
 
         atualizarFigura();
 
@@ -48,6 +49,7 @@ namespace Entidades {
             direcao = 1;
         }
 
+        gravitar();
         atualizarFigura();
 
     }
