@@ -3,8 +3,8 @@
 #include "Gerenciador_Grafico.h"
 
 const float intervaloRoseira = 2.0f;
-const float alturaMaxima = 120.0f; 
-const float crescimentoPx = 15.0f;
+const float alturaMaxima = 95.0f; 
+const float crescimentoPx = 10.0f;
 const float alturaInicial = LARG_ROSEIRA;
 const float larguraInicial = LARG_ROSEIRA;
 

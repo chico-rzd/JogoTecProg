@@ -25,32 +25,36 @@ namespace Fases
     void Dia::criarInimMedios()
     {
         const int n = sortearQntd(maxInimMedios);
-
         for(int i = 0; i < n; i++)
         {
-            float limEsq, limDir, ySuperficie;
-            pontoInimigo(i, limEsq, limDir, ySuperficie);
+            sf::FloatRect faixa = proximaFaixa();
 
             float velocidadeCachorro = 100.0f + i * 15.0f;
             int direcaoInicial = (i % 2 == 0) ? 1 : -1;
 
-            pCachorro = new Entidades::Personagens::Cachorro(limEsq, ySuperficie - TAM_CACHORRO - FOLGA_QUEDA, limEsq, limDir,
-                                                             velocidadeCachorro, direcaoInicial, 2);
+            pCachorro = new Entidades::Personagens::Cachorro(faixa.left,
+                 faixa.top - TAM_CACHORRO - FOLGA_QUEDA, 
+                 faixa.left, 
+                 faixa.left + faixa.width - TAM_CACHORRO,
+                 velocidadeCachorro,
+                 direcaoInicial,
+                 2);
+
             lista_ents->incluir(pCachorro);
             GC->incluirInimigo(pCachorro);
         }
     }
 
-        void Dia::criarObstMedios()
+    void Dia::criarObstMedios()
     {
         const int n = sortearQntd(maxObsMedios);
 
         for(int i = 0; i < n; i++)
         {
-            float x, ySuperficie;
-            pontoObstaculo(i, x, ySuperficie);
-
-            pPoca = new Obstaculos::Poca(x, ySuperficie - ALT_POCA, 1);
+            sf::FloatRect faixa = proximaFaixa();
+            
+            float x = faixa.left + (faixa.width - LARG_POCA) / 2; //centraliza
+            pPoca = new Obstaculos::Poca(x, faixa.top - ALT_POCA, 1);
             lista_ents->incluir(pPoca);
             GC->incluirObstaculo(pPoca);
         }

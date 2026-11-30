@@ -3,6 +3,7 @@
 #include "Fase.h"
 #include "Dia.h"
 #include "Noite.h"
+#include "Constantes.h"
 #include "Gerenciador_Grafico.h"
 
 Jogo::Jogo() : pJogador1(NULL), pJogador2(NULL), pFase(NULL), pMenu(NULL), tempoGameOver(0.0f), gameOver(false)
@@ -57,14 +58,15 @@ void Jogo::iniciarFase(int numJogadores, int fase)
         pFase = new Fases::Noite();
     }
 
+    float y = 260.0f - TAM_JOGADOR - FOLGA_QUEDA;
     Movimento::Controles controles_WASD = {Movimento::Tecla_W, Movimento::Tecla_S, Movimento::Tecla_A, Movimento::Tecla_D};
-    pJogador1 = new Entidades::Personagens::Jogador(30.0f, 20.0f, controles_WASD, Estilos::PRETO);
+    pJogador1 = new Entidades::Personagens::Jogador(30.0f, y, controles_WASD, Estilos::PRETO);
     pFase->incluirJogador(pJogador1);
 
     if(numJogadores == 2)
     {
         Movimento::Controles controles_setas = {Movimento::Seta_cima, Movimento::Seta_baixo, Movimento::Seta_esquerda, Movimento::Seta_direita};
-        pJogador2 = new Entidades::Personagens::Jogador(100.0f, 20.0f, controles_setas, Estilos::VERMELHO);
+        pJogador2 = new Entidades::Personagens::Jogador(100.0f, y, controles_setas, Estilos::VERMELHO);
         pFase->incluirJogador(pJogador2);
     }
 }
