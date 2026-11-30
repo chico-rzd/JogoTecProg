@@ -54,7 +54,7 @@ namespace Entidades
 
     }
 
-    void Personagens::Gatao::executar() // A fazer
+    void Personagens::Gatao::executar()
     {
 
         mover();

@@ -22,7 +22,7 @@ Personagens::Cachorro::~Cachorro()
 
 }
 
-void Personagens::Cachorro::danificar(Personagens::Jogador* p) // A fazer: Objetivo: tirar dois pontos do Jogador
+void Personagens::Cachorro::danificar(Personagens::Jogador* p) 
 {
     if(p == NULL){
         return;
@@ -32,7 +32,7 @@ void Personagens::Cachorro::danificar(Personagens::Jogador* p) // A fazer: Objet
 
 }
 
-void Personagens::Cachorro::mover() //Objetivo: ficar em cima da plataforma rua
+void Personagens::Cachorro::mover() 
 {
     x += velocidade * direcao * pGG->getDeltaTempo();
 
@@ -50,7 +50,7 @@ void Personagens::Cachorro::mover() //Objetivo: ficar em cima da plataforma rua
     atualizarFigura();
 }
 
-void Personagens::Cachorro::executar() // Fazer o cachorro pular
+void Personagens::Cachorro::executar() 
 {
     mover();
 }
