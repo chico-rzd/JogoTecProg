@@ -77,7 +77,7 @@ namespace Fases
         }
     }
 
-        void Fase::criarPlataformas()
+    void Fase::criarPlataformas()
     {
         const int n = sortearQntd(minPlataformas, maxPlataformas);
 

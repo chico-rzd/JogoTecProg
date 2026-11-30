@@ -32,14 +32,29 @@ void Personagens::Jogador::colidir(Inimigo* pInimigo)
 {
     if(pInimigo == NULL) return;
 
+    if(!pInimigo->estaVivo()) return;
+
     if(morto) return;
+
+    sf::FloatRect bJog = getLimitesEntidade();
+    sf::FloatRect bIni = pInimigo->getLimitesEntidade();
+
+    float centroYjog = bJog.left + bJog.width / 2.0f;
+    float centroYini = bIni.left + bIni.width / 2.0f;
+
+    bool pisou = (centroYjog < centroYini) && ( vetorVelocidade.y > 0.0f);
+
+    if(pisou)
+    {
+        pInimigo->morrer();
+        vetorVelocidade.y = -300.0f;
+        return;
+    }
 
     if(tempoInvulneravel > 0.0f) return;
 
     pInimigo->danificar(this);
 
-    sf::FloatRect bJog = getLimitesEntidade();
-    sf::FloatRect bIni = pInimigo->getLimitesEntidade();
 
     float centroXjog = bJog.left + bJog.width / 2.0f;
     float centroXini = bIni.left + bIni.width / 2.0f;
@@ -48,7 +63,7 @@ void Personagens::Jogador::colidir(Inimigo* pInimigo)
 
     if(centroXjog < centroXini)
     {
-        velocidadeEmpurrao -= forca;
+        velocidadeEmpurrao = -forca;
     }
     else 
         velocidadeEmpurrao = forca;

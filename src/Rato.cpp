@@ -54,8 +54,16 @@ namespace Entidades {
 
     }
 
+    void Personagens::Rato::morrer()
+    {
+        Inimigo::morrer();
+        x = -1000.0f;
+        atualizarFigura();
+    }
+
     void Personagens::Rato::executar() 
     {
+        if(!estaVivo()) return;
         mover();
     }
 
