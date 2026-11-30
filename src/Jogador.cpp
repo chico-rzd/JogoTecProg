@@ -2,6 +2,7 @@
 #include <SFML/Graphics.hpp>
 #include "Gerenciador_Grafico.h"
 #include "enum.h"
+#include "Constantes.h"
 #include "Ente.h"
 #include "Inimigo.h"
 
@@ -17,7 +18,9 @@ Personagens::Jogador::Jogador() : Personagem(), pontos(0), velocidade(250.0f), f
     criarFigura(Estilos::PRETO);
 }
 
-Personagens::Jogador::Jogador(float x_, float y_, Movimento::Controles control, Estilos::Cores corJog) : Personagem(x_, y_, 7), pontos(0), velocidade(250.0f), fatorVelocidade(1.0f), tempoInvulneravel(0.0f), controles(control), corJogador(corJog), morto(false)
+Personagens::Jogador::Jogador(float x_, float y_, Movimento::Controles control, Estilos::Cores corJog)
+    : Personagem(x_, y_, 7), pontos(0), morto(false), velocidade(250.0f), fatorVelocidade(1.0f),
+      tempoInvulneravel(0.0f), velocidadeEmpurrao(0.0f), controles(control), corJogador(corJog)
 {
     criarFigura(corJog);
 }
@@ -131,7 +134,7 @@ void Personagens::Jogador::morrer()
         carregaImagem(arquivo);
 
         if(pFigura)
-        pFigura->setSize(sf::Vector2f(80.0f, 80.0f));
+        pFigura->setSize(sf::Vector2f(TAM_JOGADOR_MORTO, TAM_JOGADOR_MORTO));
     
         atualizarFigura();
 
@@ -159,7 +162,7 @@ void Personagens::Jogador::criarFigura(Estilos::Cores cor){
     carregaImagem(arquivo);
 
     if(pFigura)
-    pFigura->setSize(sf::Vector2f(100.0f, 100.0f));
+    pFigura->setSize(sf::Vector2f(TAM_JOGADOR, TAM_JOGADOR));
     
     atualizarFigura();
 }

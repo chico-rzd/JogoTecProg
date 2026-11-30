@@ -1,5 +1,5 @@
 #include "Gatao.h"
-#include <cmath>
+#include "Constantes.h"
 #include <SFML/Graphics.hpp>
 #include "Gerenciador_Grafico.h"
 
@@ -13,7 +13,7 @@ namespace Entidades
         carregaImagem("assets/gatao.png");
 
         if(pFigura)
-        pFigura->setSize(sf::Vector2f(130.0f, 130.0f));
+        pFigura->setSize(sf::Vector2f(TAM_GATAO, TAM_GATAO));
 
         atualizarFigura();
     }
@@ -50,6 +50,7 @@ namespace Entidades
             direcao = 1;
         }
 
+        gravitar();
         atualizarFigura();
 
     }
