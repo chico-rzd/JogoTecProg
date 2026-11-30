@@ -34,7 +34,6 @@ namespace Gerenciadores
             void tratarColisoesProjeteis(Entidades::Personagens::Jogador* pJog);
 
             void tratarColisaoChao();
-            void tratarColisaoChao(Entidades::Personagens::Jogador* pJog);
 
             void apoiarNoChao(Entidades::Entidade* pE);
             void apoiar(Entidades::Entidade* pE);
