@@ -20,6 +20,7 @@ namespace Entidades {
             void atualizarFigura();
             void integrarPosicao();
             void aplicarFisica();
+            void gravitar();
 
             
             public:
@@ -39,6 +40,7 @@ namespace Entidades {
             
             void pousar(float yTopo);
             void baterCabeca(float yBase);
+            bool estaCaindo() const;
             virtual sf::FloatRect getLimitesEntidade() const;
     };
 }
