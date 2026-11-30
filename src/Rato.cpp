@@ -24,7 +24,7 @@ namespace Entidades {
 
     }
 
-    void Personagens::Rato::danificar(Personagens::Jogador* p) // A fazer: Objetivo: tirar dois pontos do Jogador
+    void Personagens::Rato::danificar(Personagens::Jogador* p) 
     {
         if(p == NULL){
         return;
@@ -34,7 +34,7 @@ namespace Entidades {
 
     }
 
-    void Personagens::Rato::mover() // Objetivo: ficar em cima da plataforma 
+    void Personagens::Rato::mover() 
     {
         x += velocidade * direcao * pGG->getDeltaTempo();
 
@@ -54,8 +54,16 @@ namespace Entidades {
 
     }
 
-    void Personagens::Rato::executar() // Fazer o cachorro pular
+    void Personagens::Rato::morrer()
     {
+        Inimigo::morrer();
+        x = -1000.0f;
+        atualizarFigura();
+    }
+
+    void Personagens::Rato::executar() 
+    {
+        if(!estaVivo()) return;
         mover();
     }
 

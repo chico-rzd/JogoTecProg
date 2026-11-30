@@ -25,6 +25,7 @@ namespace Entidades
                 void executar();
                 void mover() ;
                 void pular();
+                void morrer();
                 void salvar();
 
                 void setJogador(Jogador* j) { pJogador = j; }

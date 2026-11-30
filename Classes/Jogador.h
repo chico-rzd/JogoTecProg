@@ -7,6 +7,7 @@ namespace Entidades {
     namespace Personagens{
         
         class Inimigo;
+        class Rato;
     
         class Jogador : public Personagem {
 

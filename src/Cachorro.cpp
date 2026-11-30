@@ -5,76 +5,84 @@
 
 namespace Entidades {
 
-Personagens::Cachorro::Cachorro(float posX, float posY, float limE, float limD, float vel, int dirc,int n_mal)
-    : Inimigo(posX, posY, limE, limD, vel, dirc, n_mal), pJogador(NULL)
-{
-    carregaImagem("assets/cachorro.png");
+    Personagens::Cachorro::Cachorro(float posX, float posY, float limE, float limD, float vel, int dirc,int n_mal)
+        : Inimigo(posX, posY, limE, limD, vel, dirc, n_mal), pJogador(NULL)
+    {
+        carregaImagem("assets/cachorro.png");
 
-    if(pFigura)
-        pFigura->setSize(sf::Vector2f(TAM_CACHORRO, TAM_CACHORRO));
+        if(pFigura)
+            pFigura->setSize(sf::Vector2f(TAM_CACHORRO, TAM_CACHORRO));
 
-    atualizarFigura();
+        atualizarFigura();
 
-}
+    }
 
-Personagens::Cachorro::~Cachorro()
-{
+    Personagens::Cachorro::~Cachorro()
+    {
 
-}
+    }
 
-void Personagens::Cachorro::danificar(Personagens::Jogador* p) // A fazer: Objetivo: tirar dois pontos do Jogador
-{
-    if(p == NULL){
+    void Personagens::Cachorro::danificar(Personagens::Jogador* p) 
+    {
+        if(p == NULL){
         return;
-    }
+        }
     
-    p->sofrerDano(nivel_maldade);
+        p->sofrerDano(nivel_maldade);
 
-}
-
-void Personagens::Cachorro::mover() //Objetivo: ficar em cima da plataforma rua
-{
-    x += velocidade * direcao * pGG->getDeltaTempo();
-
-    if (x >= lim_direita)
-    {
-        x = lim_direita;
-        direcao = -1;
-    }
-    else if (x <= lim_esquerda)
-    {
-        x = lim_esquerda;
-        direcao = 1;
     }
 
-    gravitar();
-    atualizarFigura();
-}
+    void Personagens::Cachorro::morrer()
+    {
+        Inimigo::morrer();
+        x = -1000.0f;
+        atualizarFigura();
+    }
 
-void Personagens::Cachorro::executar() // Fazer o cachorro pular
-{
-    mover();
-}
+    void Personagens::Cachorro::mover() 
+    {
+        x += velocidade * direcao * pGG->getDeltaTempo();
 
-void Personagens::Cachorro::salvar()
-{
+        if (x >= lim_direita)
+        {
+            x = lim_direita;
+            direcao = -1;
+        }
+        else if (x <= lim_esquerda)
+        {
+            x = lim_esquerda;
+            direcao = 1;
+        }
 
-}
+        gravitar();
+       atualizarFigura();
+    }
 
-sf::FloatRect Personagens::Cachorro::getLimitesEntidade() const
-{
-    const float margemX = 0.15f;
-    const float margemY = 0.20f;
-    const float proporcaoLargura = 0.80;
-    const float proporcaoAltura = 0.75f;
+    void Personagens::Cachorro::executar() 
+    {
+        if(!estaVivo()) return;
+        mover();
+    }
 
-    sf::FloatRect figura = Entidade::getLimitesEntidade();
+    void Personagens::Cachorro::salvar()
+    {
 
-    return sf::FloatRect(figura.left + margemX * figura.width,
-                         figura.top + margemY * figura.height,
-                         proporcaoLargura * figura.width,
-                         proporcaoAltura * figura.height);
+    }
+
+    sf::FloatRect Personagens::Cachorro::getLimitesEntidade() const
+    {
+        const float margemX = 0.15f;
+        const float margemY = 0.20f;
+        const float proporcaoLargura = 0.80;
+        const float proporcaoAltura = 0.75f;
+
+        sf::FloatRect figura = Entidade::getLimitesEntidade();
+
+        return sf::FloatRect(figura.left + margemX * figura.width,
+                            figura.top + margemY * figura.height,
+                            proporcaoLargura * figura.width,
+                            proporcaoAltura * figura.height);
                          
-}
+    }
 
 }

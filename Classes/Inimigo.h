@@ -29,7 +29,10 @@ namespace Entidades
                         virtual void mover() = 0;
                         virtual void executar() = 0;
                         virtual void danificar(Entidades::Personagens::Jogador* p) = 0;
+                        virtual void morrer();
                         virtual void salvar() = 0;
+
+                        bool estaVivo() const { return num_vidas > 0; };
                 };
         }
 }

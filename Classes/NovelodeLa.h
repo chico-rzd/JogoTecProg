@@ -11,6 +11,7 @@ namespace Entidades
         private:
             bool ativo;
             Personagens::Gatao* pGatao;
+            
 
         public:
             NovelodeLa();

@@ -35,6 +35,13 @@ namespace Entidades
         
     }
 
+    void Personagens::Gatao::morrer()
+    {
+        Inimigo::morrer();
+        x = -1000.0f;
+        atualizarFigura();
+    }
+
     void Personagens::Gatao::mover() 
     {
         x += velocidade * direcao * pGG->getDeltaTempo();
@@ -55,7 +62,7 @@ namespace Entidades
 
     }
 
-    void Personagens::Gatao::executar() // A fazer
+    void Personagens::Gatao::executar()
     {
 
         mover();

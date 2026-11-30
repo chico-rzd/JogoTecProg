@@ -17,5 +17,10 @@ namespace Entidades
     
     Personagens::Inimigo::~Inimigo() {}
 
+    void Personagens::Inimigo::morrer()
+    {
+        num_vidas  = 0;
+    }
+
     void Personagens::Inimigo::salvarDataBuffer() {}
 }
