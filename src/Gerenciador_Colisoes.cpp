@@ -111,22 +111,26 @@ void Gerenciador_Colisoes::tratarColisoesInimigos()
 
 void Gerenciador_Colisoes::tratarColisoesProjeteis(Entidades::Personagens::Jogador* pJog) {} // A fazer
 
-void Gerenciador_Colisoes::tratarColisaoChao()
-{
-    
-    tratarColisaoChao(pJog1);
-    tratarColisaoChao(pJog2);
-}
-
 void Gerenciador_Colisoes::tratarColisaoChao(Entidades::Personagens::Jogador* pJog)
 {
     if(pJog == NULL) return;
     apoiarNoChao(pJog);
+
+}
+
+void Gerenciador_Colisoes::tratarColisaoChao()
+{
+
+    tratarColisaoChao(pJog1);
+    tratarColisaoChao(pJog2);
 }
 
 void Gerenciador_Colisoes::apoiarNoChao(Entidades::Entidade* pE)
 {
     if(pE == NULL && pChao == NULL) return;
+
+    if(pChao == NULL || !pE) return;
+
 
     sf::FloatRect limitesEntidade = pE->getLimitesEntidade();
     sf::FloatRect limitesChao = pChao->getLimites();

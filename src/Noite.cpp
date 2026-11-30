@@ -6,6 +6,7 @@ namespace Fases {
    Noite::Noite() : Fase(), maxChefoes(4), maxObsDificeis(4), pGatao(NULL), pRoseira(NULL)
     {
         inicializar();
+        pFigura->setFillColor(sf::Color(110, 110, 170)); //muda o cenario para noite
         criarInimigos();
         criarObstaculos();
     }
