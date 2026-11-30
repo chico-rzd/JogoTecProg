@@ -67,6 +67,7 @@ void Plataforma::obstaculizar(Entidades::Personagens::Jogador* pJogador)
 void Plataforma::apoiar(Entidades::Entidade* pE)
 {
     if(pE == NULL) return;
+    if(pE == this) return;
 
     if(!pE->estaCaindo()) return;
 
@@ -85,6 +86,10 @@ void Plataforma::apoiar(Entidades::Entidade* pE)
 
 void Plataforma::executar()
 {
+    sustentar(); //a plataforma cai se tirar isso aq
+    gravitar();
+    atualizarFigura();
+
     if(!fragil || !pFigura) return;
 
     if(!danoso) return; //esperando alguem pisar

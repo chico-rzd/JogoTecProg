@@ -45,4 +45,8 @@ namespace Obstaculos {
         atualizarFigura();
 
     }
+
+    void Obstaculo::sustentar(){
+        vetorVelocidade.y += -gravidade * pGG->getDeltaTempo();
+    }
 }

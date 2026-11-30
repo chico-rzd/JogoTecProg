@@ -17,6 +17,7 @@ namespace Obstaculos {
             float altura;
             float largura;
             float tempo;
+            void sustentar();
             void criaElementos(float largura_, float altura_, sf::Color cor);
             void criaElementos(float largura_, float altura_, const char* img, Texturas::Modo modo = Texturas::ESTICAR_FIGURA);
         

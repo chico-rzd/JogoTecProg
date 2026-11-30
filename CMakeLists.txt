@@ -23,7 +23,15 @@ file(GLOB_RECURSE FONTES CONFIGURE_DEPENDS src/*.cpp)
 add_executable(jogo src/main.cpp ${FONTES}
     Classes/ListaEntidades.h
     Classes/Lista.h
-    Classes/Noite.h)
+    Classes/Noite.h
+    Classes/Chao.h
+    src/Chao.cpp
+    Classes/Constantes.h
+    src/Noite.cpp)
+add_custom_target(run
+    COMMAND jogo
+    WORKING_DIRECTORY "$<TARGET_FILE_DIR:jogo>"
+    USES_TERMINAL)
 
 target_include_directories(jogo PRIVATE Classes)
 
