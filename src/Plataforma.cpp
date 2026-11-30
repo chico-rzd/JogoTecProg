@@ -64,6 +64,25 @@ void Plataforma::obstaculizar(Entidades::Personagens::Jogador* pJogador)
     }
 }
 
+void Plataforma::apoiar(Entidades::Entidade* pE)
+{
+    if(pE == NULL) return;
+
+    if(!pE->estaCaindo()) return;
+
+    if(danoso && tempo >= tempoDesmoronando) return;
+
+    sf::FloatRect bEntidade = pE->getLimitesEntidade();
+    sf::FloatRect bPlat = getLimitesEntidade();
+
+    float pes = bEntidade.top + bEntidade.height;
+    bool dentroX = bEntidade.left + bEntidade.width > bPlat.left
+                && bEntidade.left < bPlat.left + bPlat.width;
+
+    if(dentroX && pes >= bPlat.top && pes <= bPlat.top + bPlat.height)
+        pE->pousar(bPlat.top);
+}
+
 void Plataforma::executar()
 {
     if(!fragil || !pFigura) return;

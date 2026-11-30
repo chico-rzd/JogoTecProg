@@ -1,11 +1,12 @@
 #include "Roseira.h"
+#include "Constantes.h"
 #include "Gerenciador_Grafico.h"
 
 const float intervaloRoseira = 2.0f;
-const float alturaMaxima = 160.0f; //influencia na qntd de vida tirada
-const float crescimentoPx = 20.0f;
-const float alturaInicial = 100.0f;
-const float larguraInicial = 100.0f;
+const float alturaMaxima = 120.0f; 
+const float crescimentoPx = 15.0f;
+const float alturaInicial = LARG_ROSEIRA;
+const float larguraInicial = LARG_ROSEIRA;
 
 namespace Obstaculos {
     
@@ -28,6 +29,9 @@ namespace Obstaculos {
 
     void Roseira::executar()
     {
+        gravitar();
+        atualizarFigura();
+
         tempo += pGG->getDeltaTempo(); 
 
         if(tempo < intervaloRoseira) return; 

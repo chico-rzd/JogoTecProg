@@ -15,6 +15,7 @@ namespace Obstaculos {
     void Obstaculo::salvar() {}
     
     void Obstaculo::obstaculizar(Entidades::Personagens::Jogador* pJogador) {}
+    void Obstaculo::apoiar(Entidades::Entidade* pE) {}
     void Obstaculo::salvarDataBuffer() {}
 
     void Obstaculo::criaElementos(float largura_, float altura_, sf::Color cor){

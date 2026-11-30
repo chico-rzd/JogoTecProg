@@ -1,6 +1,7 @@
 #include "Poca.h"
 #include "Ente.h"
 #include "Jogador.h"
+#include "Constantes.h"
 #include "Gerenciador_Grafico.h"
 #include <SFML/Graphics.hpp>
 
@@ -11,11 +12,11 @@ namespace Obstaculos {
 Poca::Poca(float x_, float y_, short int dano) : Obstaculo(x_, y_), danosidade(dano)
 {
     danoso = false;
-    criaElementos(89.0f, 16.0f, caminhoPoca);
+    criaElementos(LARG_POCA, ALT_POCA, caminhoPoca);
 }
 Poca::Poca(short int dano) : Obstaculo(), danosidade(dano) {
     danoso = false; //qnd danoso é falso, a Poca so desacelera. Quando é true, desalacera + causa dano
-    criaElementos(89.0f, 16.0f, caminhoPoca);
+    criaElementos(LARG_POCA, ALT_POCA, caminhoPoca);
 
 }
 Poca::~Poca() {};   
@@ -23,6 +24,9 @@ Poca::~Poca() {};
 void Poca::salvarDataBuffer() {}
 
 void Poca::executar() {
+    gravitar();
+    atualizarFigura();
+
     tempo += pGG->getDeltaTempo();
     const float intervaloSegundos = 2.5f;
 

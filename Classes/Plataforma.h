@@ -17,6 +17,7 @@ namespace Obstaculos {
             void executar();
             void salvar();
             void obstaculizar(Entidades::Personagens::Jogador* pJogador);
+            void apoiar(Entidades::Entidade* pE);
             
     };
 }
