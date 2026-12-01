@@ -10,9 +10,10 @@ class Noite : public Fase {
     private:
         const int maxChefoes;
         const int maxObsDificeis;
-
+        std::vector<Entidades::Personagens::Gatao*> gatoes;
         Entidades::Personagens::Gatao* pGatao;
         Obstaculos::Roseira* pRoseira;
+    
 
     private:
         void criarChefoes();
@@ -25,5 +26,7 @@ class Noite : public Fase {
     public:
         Noite();
         ~Noite();
+
+        void incluirJogador(Entidades::Personagens::Jogador* pJogador);
 };
 }

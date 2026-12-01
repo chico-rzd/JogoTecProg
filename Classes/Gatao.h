@@ -4,18 +4,27 @@
 #include <SFML/Graphics.hpp>
 #include <cmath>
 
-const float RAIO_PERSEGUIR_X = 200.0f;
-const float RAIO_PERSEGUIR_Y = 200.0f;
+const float RAIO_PERSEGUIR_X = 500.0f;
+const float RAIO_PERSEGUIR_Y = 400.0f;
 
 
 namespace Entidades
 {
+    class NovelodeLa;
+
     namespace Personagens
     {
         class Gatao: public Inimigo
         {
             private:
                 Jogador* pJogador;
+                Jogador* pJogador2;
+                NovelodeLa* pProjetil;
+                float tempoRecarga;
+                short int forca;
+
+                Jogador* escolherAlvo() const;
+                void atirar();
         
             public:
 
@@ -28,8 +37,10 @@ namespace Entidades
                 void morrer();
                 void executar();
                 void salvar();
+                void setProjetil(NovelodeLa* p);
+                void acertou();
 
-                void setJogador(Jogador* j) { pJogador = j; }
+                void setJogador(Jogador* j);
                 sf::FloatRect getLimitesEntidade() const;
         };
     }

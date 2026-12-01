@@ -27,3 +27,6 @@ const char* const ARQ_CACHORROS   = "assets/saves/cachorros.txt";
 const char* const ARQ_PLATAFORMAS = "assets/saves/plataformas.txt";
 const char* const ARQ_POCAS       = "assets/saves/pocas.txt";
 const char* const ARQ_ROSEIRAS    = "assets/saves/roseiras.txt";
+const char* const ARQ_GATOES      = "assets/saves/gatoes.txt";
+const char* const ARQ_NOVELOS     = "assets/saves/novelos.txt";
+const char* const ARQ_RELACOES    = "assets/saves/relacoes.txt";

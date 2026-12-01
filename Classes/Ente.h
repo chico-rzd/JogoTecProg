@@ -27,6 +27,7 @@ namespace Entidades {
         virtual ~Ente();
         virtual void executar() = 0;
         void desenhar();
+        int getId() const { return id; }
         sf::RectangleShape* getFigura() const;
         static void setGG(Gerenciadores::Gerenciador_Grafico* pG);
 

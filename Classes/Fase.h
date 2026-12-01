@@ -6,6 +6,7 @@
 #include "Rato.h"
 #include <vector>
 
+
 namespace Entidades {
     namespace Personagens{
         class Jogador;

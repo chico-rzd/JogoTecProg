@@ -62,7 +62,8 @@ namespace Fases
     void Fase::salvar()
     {
         const char* arquivos[] = { ARQ_JOGADORES, ARQ_RATOS, ARQ_CACHORROS,
-                                   ARQ_PLATAFORMAS, ARQ_POCAS, ARQ_ROSEIRAS };
+                                   ARQ_PLATAFORMAS, ARQ_POCAS, ARQ_ROSEIRAS,
+                                   ARQ_GATOES, ARQ_NOVELOS, ARQ_RELACOES };
         const int total = sizeof(arquivos) / sizeof(arquivos[0]);
 
         for(int i = 0; i < total; i++)

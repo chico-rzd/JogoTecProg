@@ -1,5 +1,8 @@
 #include "Noite.h"
 #include "Constantes.h"
+#include "Gerenciador_Colisoes.h"
+#include "Gerenciador_Grafico.h"
+#include "NovelodeLa.h"
 
 namespace Fases {
 
@@ -16,6 +19,27 @@ namespace Fases {
     void Noite::criarInimigos()
     {
         criarChefoes();
+        criarProjeteis();
+    }
+
+    void Noite::criarProjeteis()
+    {
+        for(size_t i = 0; i < gatoes.size(); i++)
+        {
+            Entidades::NovelodeLa* pN = new Entidades::NovelodeLa();
+
+            lista_ents->incluir(pN);
+            GC->incluirProjetil(pN);
+            gatoes[i]->setProjetil(pN);
+        }
+    }
+
+    void Noite::incluirJogador(Entidades::Personagens::Jogador* pJogador)
+    {
+        Fase::incluirJogador(pJogador);   // faz o que a fase sempre faz
+
+        for(size_t i = 0; i < gatoes.size(); i++)
+            gatoes[i]->setJogador(pJogador);
     }
 
     void Noite::criarObstaculos()
@@ -44,6 +68,7 @@ namespace Fases {
             
             lista_ents->incluir(pGatao);
             GC->incluirInimigo(pGatao);
+            gatoes.push_back(pGatao);
         }
     }
 

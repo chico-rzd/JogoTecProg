@@ -109,12 +109,50 @@ void Gerenciador_Colisoes::tratarColisoesJogsInimgs()
     tratarColisoesJogsInimgs(pJog2);
 }
 
-void Gerenciador_Colisoes::tratarColisoesJogsProjeteis(Entidades::Personagens::Jogador* pJog) {} // A fazer
+void Gerenciador_Colisoes::tratarColisoesJogsProjeteis(Entidades::Personagens::Jogador* pJog)
+{
+    if(pJog == NULL || pJog->estaMorto()) return;
+
+    std::set<Entidades::NovelodeLa*>::iterator it;
+
+    for(it = LPs.begin(); it != LPs.end(); ++it)
+    {
+        if((*it)->getAtivo() && verificarColisao(pJog, *it))
+            (*it)->colidirJog(pJog);
+    }
+}
 
 void Gerenciador_Colisoes::tratarColisoesJogsProjeteis()
 {
     tratarColisoesJogsProjeteis(pJog1);
     tratarColisoesJogsProjeteis(pJog2);
+
+    std::set<Entidades::NovelodeLa*>::iterator it;
+
+    for(it = LPs.begin(); it != LPs.end(); ++it)
+        barrarProjetil(*it);
+}
+
+void Gerenciador_Colisoes::barrarProjetil(Entidades::NovelodeLa* pN)
+{
+    if(pN == NULL || !pN->getAtivo()) return;
+
+    if(pChao != NULL && pN->getLimitesEntidade().intersects(pChao->getLimites()))
+    {
+        pN->desativar();
+        return;
+    }
+
+    std::list<Obstaculos::Obstaculo*>::iterator it;
+
+    for(it = LOs.begin(); it != LOs.end(); ++it)
+    {
+        if(verificarColisao(pN, *it))
+        {
+            pN->desativar();
+            return;
+        }
+    }
 }
 
 void Gerenciador_Colisoes::tratarColisaoChao()
