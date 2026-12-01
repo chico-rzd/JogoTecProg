@@ -4,7 +4,7 @@
 
 namespace Entidades {
 
-Menu::Menu(Jogo* pJogo) : Ente(), pJog(pJogo), selecionada(0),
+Menu::Menu(Jogo* pJogo) : Ente(), pJog(pJogo), faseSelecionada(1), selecionada(0),
                           cimaAntes(false), baixoAntes(false), enterAntes(false)
 {
     carregaImagem("assets/fundoMenu.png");
@@ -19,11 +19,13 @@ Menu::Menu(Jogo* pJogo) : Ente(), pJog(pJogo), selecionada(0),
     if(!fonte.loadFromFile("assets/ALGER.TTF")){
         throw std::runtime_error("Erro ao carregar a fonte assets/ALGER.TTF");
     }
+
     adicionarOpcao("1 Jogador");
     adicionarOpcao("2 Jogadores");
-    //adicionarOpcao("Dia");
-    //adicionarOpcao("Noite");
+    adicionarOpcao("Noite");
+    adicionarOpcao("Dia");
     adicionarOpcao("Sair");
+
 }
 
 Menu::~Menu() {}
@@ -43,6 +45,7 @@ void Menu::atualizarCores()
 {
     for(size_t i = 0; i < opcoes.size(); i++)
         opcoes[i].setFillColor((int)i == selecionada ? sf::Color::Yellow : sf::Color::White);
+
 }
 
 void Menu::tratarEntrada()
@@ -64,9 +67,30 @@ void Menu::tratarEntrada()
     if(enter && !enterAntes)
     {
         enterAntes = true;
-        if(selecionada == 0)      pJog->iniciarFase(1);
-        else if(selecionada == 1) pJog->iniciarFase(2);
-        else                      pJog->sair();
+        if(selecionada == 0)
+        {
+            pJog->iniciarFase(1, faseSelecionada);
+        }
+        else if(selecionada == 1)
+        {
+            pJog->iniciarFase(2, faseSelecionada);
+        }
+        else if(selecionada == 2)
+        {
+            faseSelecionada = 2; 
+            opcoes[2].setString("Noite [Selecionado]");
+            opcoes[3].setString("Dia");
+        }
+        else if(selecionada == 3)
+        {
+            faseSelecionada = 1; 
+            opcoes[2].setString("Noite");
+            opcoes[3].setString("Dia [Selecionado]");
+        }
+        else if(selecionada == 4)
+        {
+            pJog->sair();
+        }
         return;
     }
     enterAntes = enter;
