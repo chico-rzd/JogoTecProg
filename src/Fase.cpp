@@ -2,6 +2,7 @@
 #include "Chao.h"
 #include "Plataforma.h"
 #include "Constantes.h"
+#include "Gerenciador_Colisoes.h"
 #include <cstdlib>
 #include <algorithm>
 
@@ -18,6 +19,7 @@ namespace Fases
     Fase::~Fase()
     {
         if(lista_ents){
+            lista_ents->apagarEntidades();
             delete lista_ents;
             lista_ents = NULL;
         }
@@ -156,5 +158,11 @@ namespace Fases
         sf::FloatRect faixaAuxiliar = faixasEntidades.back();
         faixasEntidades.pop_back();
         return faixaAuxiliar;
+    }
+    bool Fase::faseConcluida() const { return GC->inimigosVivos() == 0; }
+
+    void Fase::removerJogador(Entidades::Personagens::Jogador* pJog){
+        if(pJog != NULL)
+            lista_ents->remover(pJog);
     }
 }

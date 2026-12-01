@@ -42,18 +42,20 @@ namespace Fases
 
             int sortearQntd(int max) const;
             int sortearQntd(int minimo, int max) const;
-
+            
             virtual void criarInimigos() = 0;
             virtual void criarObstaculos() = 0;
-
-        public:
-
+            
+            public:
+            
             Fase();
             ~Fase();
-
-
+            
+            
+            void removerJogador(Entidades::Personagens::Jogador* pJog);
             void incluirJogador(Entidades::Personagens::Jogador* pJogador);
             virtual void executar();   
+            bool faseConcluida() const; 
 
     };
 

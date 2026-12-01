@@ -27,6 +27,7 @@ class Jogo {
         bool  gameOver;
         sf::Font fonteGameOver;
         sf::Text textoGameOver;
+        int faseAtual;
 
     public:
 
@@ -35,6 +36,8 @@ class Jogo {
         void iniciarFase(int numJogadores, int fase = 1);
         bool todosMortos() const;
         void encerrarFase();
+        void apagarFase();
+        void trocarFase(int fase);
         void executar();
         void sair();
 

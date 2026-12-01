@@ -54,3 +54,12 @@ void ListaEntidades::desenharEntidades()
             pE->desenhar();
     }
 }
+
+void ListaEntidades::apagarEntidades(){
+
+    for(size_t i = 0; i < LEs.getTamanho(); i++)
+            delete LEs[static_cast<int>(i)];
+            
+        limpar();
+}
+

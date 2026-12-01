@@ -25,6 +25,7 @@ namespace Listas {
             void limpar();
             void percorrer();
             void executar();
+            void apagarEntidades();
     };
 
 }

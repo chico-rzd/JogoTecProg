@@ -49,6 +49,9 @@ namespace Gerenciadores
             void incluirJogador(Entidades::Personagens::Jogador* pJog);
             void incluirChao(Entidades::Chao* pC);
 
+            
+            int  inimigosVivos() const;
+
             void executar();
     };
 }

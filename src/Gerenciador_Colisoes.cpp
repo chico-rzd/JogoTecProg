@@ -5,8 +5,8 @@
 using std::cerr;
 using std::endl;
 
-namespace Gerenciadores
-{
+namespace Gerenciadores{
+    
 Gerenciador_Colisoes::Gerenciador_Colisoes()
 : LIs(), LOs(), LPs(), pJog1(NULL), pJog2(NULL), pChao(NULL) {}
 
@@ -169,4 +169,15 @@ void Gerenciador_Colisoes::executar()
     tratarColisoesInimigos();
 }
 
+int Gerenciador_Colisoes::inimigosVivos() const
+{
+    int vivos = 0; 
+    
+    std::vector<Entidades::Personagens::Inimigo*>::const_iterator it;
+
+    for(it = LIs.begin(); it < LIs.end(); ++it)
+        if((*it)->estaVivo()) vivos++;
+    return vivos;
+}
+ 
 }
