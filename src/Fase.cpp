@@ -77,25 +77,29 @@ namespace Fases
     {
         const int n = sortearQntd(minPlataformas, maxPlataformas);
 
-        incluirFaixasEntidades(200, Y_CHAO, 1050, 8); //chao 
-        incluirPlataforma(0.0f, 260.0f, 250.0f, ESPESSURA_PLATAFORMA);
+        incluirFaixasEntidades(200.0f, Y_CHAO, 1050.0f, 8);
 
-        //parts fixas
-        incluirPlataforma(X_PLAT_RATOS_A, Y_PLAT_RATOS_A, LARG_PLAT_RATOS_A, ESPESSURA_PLATAFORMA); //criaplataforma A
-        incluirFaixasEntidades(X_PLAT_RATOS_A, Y_PLAT_RATOS_A, LARG_PLAT_RATOS_A, 2); //plat a
-        
-        incluirPlataforma(X_PLAT_RATOS_B, Y_PLAT_RATOS_B, LARG_PLAT_RATOS_B, ESPESSURA_PLATAFORMA); //plat b
-        incluirFaixasEntidades(X_PLAT_RATOS_B, Y_PLAT_RATOS_B, LARG_PLAT_RATOS_B, 2); //plat b
-        
-        incluirPlataforma(640.0f, 520.0f, 220.0f, ESPESSURA_PLATAFORMA, true); //plat fragil 
-        
-        if(n >= 4){
-            incluirPlataforma(640.0f, 260.0f, 250.0f, ESPESSURA_PLATAFORMA); //Cria plataforma do meio
-            incluirFaixasEntidades(640.0f, 260.0f, 250.0f, 2); //plat do meio
+        // 4 fixas
+        incluirPlataforma(0.0f, Y_ALTO, 757.0f, ESPESSURA_PLATAFORMA);
+        incluirFaixasEntidades(240.0f, Y_ALTO, 517.0f, 3);
+
+        incluirPlataforma(44.0f, Y_DEGRAU, 119.0f, ESPESSURA_PLATAFORMA, true);   // degrau da esquerda
+
+        incluirPlataforma(389.0f, Y_MEIO, 299.0f, ESPESSURA_PLATAFORMA);    // meio
+        incluirFaixasEntidades(389.0f, Y_MEIO, 299.0f, 2);
+
+        incluirPlataforma(825.0f, Y_MEIO, 455.0f, ESPESSURA_PLATAFORMA);    // direita
+        incluirFaixasEntidades(825.0f, Y_MEIO, 455.0f, 3);
+
+        if(n >= 5)
+        {
+            incluirPlataforma(980.0f, Y_ALTO, 231.0f, ESPESSURA_PLATAFORMA); // topo direito
+            incluirFaixasEntidades(980.0f, Y_ALTO, 231.0f, 1);
         }
-        if(n >= 6) incluirPlataforma(40.0f, 520.0f, 220.0f, ESPESSURA_PLATAFORMA); //esq
-        
-        std::random_shuffle(faixasEntidades.begin(), faixasEntidades.end()); //embaralha aonde o
+        if(n >= 6)
+            incluirPlataforma(705.0f, 515.0f, 100.0f, ESPESSURA_PLATAFORMA, true); // degrau fragil
+
+        std::random_shuffle(faixasEntidades.begin(), faixasEntidades.end()); //embaralha 
     }
 
     void Fase::incluirPlataforma(float x, float y, float largura, float altura, bool fragilidade)
