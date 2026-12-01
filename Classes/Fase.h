@@ -1,12 +1,11 @@
 #pragma once
 
 #include "Gerenciador_Colisoes.h"
-#include "Gerenciador_Grafico.h"
 #include "ListaEntidades.h"
 #include "Ente.h"
 #include "Rato.h"
 #include "Plataforma.h"
-#include <vector>
+
 
 namespace Entidades {
     namespace Personagens{
@@ -30,18 +29,18 @@ namespace Fases
             const int minPlataformas;
             const int maxPlataformas;
 
+            std::vector<sf::FloatRect> faixasEntidades;
+
         protected:
 
             void inicializar();
             void criarInimFaceis();
-            void criarRatosNaPlataforma(float xIni, float largura, float yTopo, int qtd);
             void criarPlataformas();
             void criarCenario();
             void criarChao();
             void incluirPlataforma(float x, float y, float largura, float altura, bool fragilidade = false);
-
-            void pontoInimigo(int i, float& limEsq, float& limDir, float& ySuperficie) const;
-            void pontoObstaculo(int i, float& x, float& ySuperficie) const;
+            void incluirFaixasEntidades(float x, float ySup, float largura, int qtd);
+            sf::FloatRect proximaFaixa(); 
 
             int sortearQntd(int max) const;
             int sortearQntd(int minimo, int max) const;

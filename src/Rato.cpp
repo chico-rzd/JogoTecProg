@@ -74,10 +74,10 @@ namespace Entidades {
 
     sf::FloatRect Personagens::Rato::getLimitesEntidade() const
     {
-        const float margemX = 0.15f;
-        const float margemY = 0.20f;
-        const float proporcaoLargura = 0.62f;
-        const float proporcaoAltura = 0.40f;
+        const float margemX = 0.33f;
+        const float margemY = 0.18f;
+        const float proporcaoLargura = 0.50;
+        const float proporcaoAltura = 0.28f;
 
         sf::FloatRect figura = Entidade::getLimitesEntidade();
 
