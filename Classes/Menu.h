@@ -13,6 +13,7 @@ namespace Entidades {
             Jogo* pJog;
             sf::Font fonte;
             std::vector<sf::Text> opcoes;
+            int faseSelecionada;
             int selecionada;
             bool cimaAntes;
             bool baixoAntes;
