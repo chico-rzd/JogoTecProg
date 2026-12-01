@@ -71,7 +71,7 @@ const bool Gerenciador_Colisoes::verificarColisao(Entidades::Entidade* pe1, Enti
     return (pe1->getLimitesEntidade()).intersects(pe2->getLimitesEntidade());
 }
 
-void Gerenciador_Colisoes::tratarColisoesJogObstaculos(Entidades::Personagens::Jogador* pJog) 
+void Gerenciador_Colisoes::tratarColisoesJogsObstacs(Entidades::Personagens::Jogador* pJog) 
 {
     if(pJog == NULL) return;
     
@@ -83,13 +83,13 @@ void Gerenciador_Colisoes::tratarColisoesJogObstaculos(Entidades::Personagens::J
         (*it)->obstaculizar(pJog);
     }
 }
-void Gerenciador_Colisoes::tratarColisoesJogObstaculos()
+void Gerenciador_Colisoes::tratarColisoesJogsObstacs()
 {
-    tratarColisoesJogObstaculos(pJog1);
-    tratarColisoesJogObstaculos(pJog2);
+    tratarColisoesJogsObstacs(pJog1);
+    tratarColisoesJogsObstacs(pJog2);
 } 
 
-void Gerenciador_Colisoes::tratarColisoesInimigos(Entidades::Personagens::Jogador* pJog) {
+void Gerenciador_Colisoes::tratarColisoesJogsInimgs(Entidades::Personagens::Jogador* pJog) {
 
     if(pJog == NULL) return;
 
@@ -103,13 +103,19 @@ void Gerenciador_Colisoes::tratarColisoesInimigos(Entidades::Personagens::Jogado
 
 }
 
-void Gerenciador_Colisoes::tratarColisoesInimigos()
+void Gerenciador_Colisoes::tratarColisoesJogsInimgs()
 {
-    tratarColisoesInimigos(pJog1);
-    tratarColisoesInimigos(pJog2);
+    tratarColisoesJogsInimgs(pJog1);
+    tratarColisoesJogsInimgs(pJog2);
 }
 
-void Gerenciador_Colisoes::tratarColisoesProjeteis(Entidades::Personagens::Jogador* pJog) {} // A fazer
+void Gerenciador_Colisoes::tratarColisoesJogsProjeteis(Entidades::Personagens::Jogador* pJog) {} // A fazer
+
+void Gerenciador_Colisoes::tratarColisoesJogsProjeteis()
+{
+    tratarColisoesJogsProjeteis(pJog1);
+    tratarColisoesJogsProjeteis(pJog2);
+}
 
 void Gerenciador_Colisoes::tratarColisaoChao()
 {
@@ -163,10 +169,11 @@ void Gerenciador_Colisoes::tratarApoios()
 
 void Gerenciador_Colisoes::executar() 
 {
-    tratarColisoesJogObstaculos();
+    tratarColisoesJogsObstacs();
     tratarColisaoChao();
     tratarApoios();
-    tratarColisoesInimigos();
+    tratarColisoesJogsInimgs();
+    tratarColisoesJogsProjeteis();
 }
 
 int Gerenciador_Colisoes::inimigosVivos() const

@@ -4,7 +4,7 @@ namespace Entidades {
 
 static const char* caminhoChao = "assets/ground_cortado.png";
 
-Chao::Chao(float x, float y, float largura, float altura) : Ente()
+Chao::Chao(float x, float y, float largura, float altura) : Ente(), limites(x, y, largura, altura)
 {
     carregaImagem(caminhoChao, Texturas::REPETIR_FIGURA);
     
@@ -18,11 +18,14 @@ Chao::Chao(float x, float y, float largura, float altura) : Ente()
 
 Chao::~Chao(){}
 
-void Chao::executar(){}
+void Chao::executar()
+{
+    desenhar();
+}
 
 sf::FloatRect Chao::getLimites() const
 {
-    return pFigura->getGlobalBounds();
+    return limites;
 }
 
 }

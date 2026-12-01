@@ -18,9 +18,9 @@ namespace Listas {
                     ~Elemento() { pProx = NULL; pInfo = NULL;}
 
                     void setProx(Elemento<TE>* pE) { pProx = pE; }
-                    Elemento<TE>* getProx() const { return pProx; }
+                    Elemento<TE>* getProximo() const { return pProx; }
 
-                    void setInfo(TE* p) { pInfo = p; }
+                    void incluir(TE* p) { pInfo = p; }
                     TE* getInfo() const { return pInfo; }
             };
 
@@ -67,7 +67,7 @@ namespace Listas {
         }
 
         Elemento<TL>* pNovo = new Elemento<TL>();
-        pNovo->setInfo(p);
+        pNovo->incluir(p);
 
         if (pPrimeiro == NULL) {
             pPrimeiro = pNovo;
@@ -82,9 +82,9 @@ namespace Listas {
     void Lista<TL>::desligar(Elemento<TL>* pAnte, Elemento<TL>* pAtual)
     {
         if (pAnte == NULL)
-            pPrimeiro = pAtual->getProx();      // removeu o primeiro
+            pPrimeiro = pAtual->getProximo();      // removeu o primeiro
         else
-            pAnte->setProx(pAtual->getProx());
+            pAnte->setProx(pAtual->getProximo());
 
         if (pAtual == pUltimo)
             pUltimo = pAnte;                    // removeu o ultimo (ou o unico: vira NULL)
@@ -101,7 +101,7 @@ namespace Listas {
 
         while (pAtual != NULL && pAtual->getInfo() != p) {
             pAnte = pAtual;
-            pAtual = pAtual->getProx();
+            pAtual = pAtual->getProximo();
         }
 
         if (pAtual != NULL)
@@ -119,7 +119,7 @@ namespace Listas {
 
         for (size_t i = 0; i < indice; i++) {
             pAnte = pAtual;
-            pAtual = pAtual->getProx();
+            pAtual = pAtual->getProximo();
         }
 
         desligar(pAnte, pAtual);
@@ -133,7 +133,7 @@ namespace Listas {
 
         Elemento<TL>* pAux = pPrimeiro;
         for (int i = 0; i < indice; i++)
-            pAux = pAux->getProx();
+            pAux = pAux->getProximo();
 
         return pAux->getInfo();
     }
@@ -143,8 +143,8 @@ namespace Listas {
     void Lista<TL>::percorrer() const
     {
         int i = 0;
-        for (Elemento<TL>* pAux = pPrimeiro; pAux != NULL; pAux = pAux->getProx()) {
-            /*std::cout << "[" << i << "] " << pAux->getInfo() << std::endl;*/
+        for (Elemento<TL>* pAux = pPrimeiro; pAux != NULL; pAux = pAux->getProximo()) {
+            std::cout << "[" << i << "] " << pAux->getInfo() << std::endl;
             i++;
         }
     }
@@ -154,7 +154,7 @@ namespace Listas {
     {
         Elemento<TL>* pAux = NULL;
         while (pPrimeiro != NULL) {
-            pAux = pPrimeiro->getProx();
+            pAux = pPrimeiro->getProximo();
             delete pPrimeiro;
             pPrimeiro = pAux;
         }

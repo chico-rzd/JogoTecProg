@@ -29,11 +29,7 @@ Entidades::Entidade* ListaEntidades::operator[](int indice) const { return LEs[i
 
 void ListaEntidades::limpar() { LEs.limpar(); }
 
-void ListaEntidades::percorrer() // Otimizacao para chamar na fase
-{
-    executar(); 
-    desenharEntidades();
-}
+
 
 void ListaEntidades::executar()
 {
@@ -45,7 +41,7 @@ void ListaEntidades::executar()
     }
 }
 
-void ListaEntidades::desenharEntidades()
+void ListaEntidades::percorrer()
 {
     for (size_t i = 0; i < LEs.getTamanho(); i++)
     {
@@ -63,3 +59,15 @@ void ListaEntidades::apagarEntidades(){
         limpar();
 }
 
+void ListaEntidades::salvar()
+{
+    std::cout << "Entidades na lista:" << std::endl;
+    LEs.percorrer();
+
+    for(size_t i = 0; i < LEs.getTamanho(); i++)
+    {
+        Entidades::Entidade* pE = LEs[static_cast<int>(i)];
+        if(pE != NULL)
+            pE->salvar();
+    }
+}

@@ -27,11 +27,12 @@ namespace Gerenciadores
             Entidades::Chao* pChao;
 
             const bool verificarColisao(Entidades::Entidade* pe1, Entidades::Entidade* pe2);
-            void tratarColisoesJogObstaculos();
-            void tratarColisoesJogObstaculos(Entidades::Personagens::Jogador* pJog);
-            void tratarColisoesInimigos(Entidades::Personagens::Jogador* pJog);
-            void tratarColisoesInimigos();
-            void tratarColisoesProjeteis(Entidades::Personagens::Jogador* pJog);
+            void tratarColisoesJogsObstacs();
+            void tratarColisoesJogsObstacs(Entidades::Personagens::Jogador* pJog);
+            void tratarColisoesJogsInimgs(Entidades::Personagens::Jogador* pJog);
+            void tratarColisoesJogsInimgs();
+            void tratarColisoesJogsProjeteis();
+            void tratarColisoesJogsProjeteis(Entidades::Personagens::Jogador* pJog);
 
             void tratarColisaoChao();
 

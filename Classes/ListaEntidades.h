@@ -21,10 +21,10 @@ namespace Listas {
             size_t getTamanho() const;
             Entidades::Entidade* operator[](int indice) const;
 
-            void desenharEntidades();
             void limpar();
             void percorrer();
             void executar();
+            void salvar();
             void apagarEntidades();
     };
 

@@ -6,8 +6,8 @@ namespace Entidades {
     class Chao : public Entidades::Ente 
     {
         private:
-            sf::RectangleShape chao;
-    
+            sf::FloatRect limites;
+
         public:
             Chao(float x, float y, float largura, float altura);
             ~Chao();
