@@ -2,6 +2,8 @@
 #include "Jogador.h"
 #include "Gerenciador_Grafico.h"
 #include "Entidade.h"
+#include "Constantes.h"
+#include <fstream>
 #include <SFML/Graphics.hpp>
 
 const float tempoDesmoronando = 1.5f;
@@ -11,10 +13,10 @@ static const char* const caminhoPlataforma = "assets/ground_cortado.png";
 
 namespace Obstaculos {
 
-Plataforma::Plataforma() : Obstaculo(),fragil(false) {
+Plataforma::Plataforma() : Obstaculo(),fragil(false), desmoronando(false) {
     criaElementos(100.0f, 100.0f, caminhoPlataforma, Texturas::REPETIR_FIGURA);
 }
-Plataforma::Plataforma(float x_, float y_, float largura_, float altura_, bool fragil_) : Obstaculo(x_, y_), fragil(fragil_) {
+Plataforma::Plataforma(float x_, float y_, float largura_, float altura_, bool fragil_) : Obstaculo(x_, y_), fragil(fragil_), desmoronando(false) {
     criaElementos(largura_, altura_, caminhoPlataforma, Texturas::REPETIR_FIGURA);
 }
 
@@ -25,7 +27,7 @@ void Plataforma::obstaculizar(Entidades::Personagens::Jogador* pJogador)
     if(pJogador == NULL)
         return;
 
-    if(danoso && tempo >= tempoDesmoronando) return;
+    if(desmoronando && tempo >= tempoDesmoronando) return;
 
     sf::FloatRect bJog  = pJogador->getLimitesEntidade();
     sf::FloatRect bPlat = getLimitesEntidade();
@@ -42,8 +44,8 @@ void Plataforma::obstaculizar(Entidades::Personagens::Jogador* pJogador)
         {
             pJogador->pousar(bPlat.top);
             
-            if(fragil && !danoso){ //se for fragil e ainda n tiver ativo, ao pousar o jogador ativa o danoso
-                danoso = true; 
+            if(fragil && !desmoronando){ //se for fragil e ainda n tiver ativo, ao pousar o jogador ativa o desmoronando
+                desmoronando = true; 
                 tempo = 0.0f;
             }
         } 
@@ -71,7 +73,7 @@ void Plataforma::apoiar(Entidades::Entidade* pE)
 
     if(!pE->estaCaindo()) return;
 
-    if(danoso && tempo >= tempoDesmoronando) return;
+    if(desmoronando && tempo >= tempoDesmoronando) return;
 
     sf::FloatRect bEntidade = pE->getLimitesEntidade();
     sf::FloatRect bPlat = getLimitesEntidade();
@@ -92,7 +94,7 @@ void Plataforma::executar()
 
     if(!fragil || !pFigura) return;
 
-    if(!danoso) return; //esperando alguem pisar
+    if(!desmoronando) return; //esperando alguem pisar
 
     tempo += pGG->getDeltaTempo();
     
@@ -106,13 +108,22 @@ void Plataforma::executar()
     }
     else //volta ao normal
     {
-        danoso = false;
+        desmoronando = false;
         tempo = 0;
         pFigura->setFillColor(sf::Color(255, 255, 255, 255));
     }
 }
 
-void Plataforma::salvar(){}
+void Plataforma::salvar()
+{
+    std::ofstream arquivo(ARQ_PLATAFORMAS, std::ios::app);
+    if(!arquivo) return;
+
+    buffer = &arquivo;
+    salvarDataBuffer();
+    *buffer << fragil << ' ' << desmoronando << '\n';
+    buffer = NULL;
+}
 
 
 }

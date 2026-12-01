@@ -1,5 +1,6 @@
 #include "Roseira.h"
 #include "Constantes.h"
+#include <fstream>
 #include "Gerenciador_Grafico.h"
 
 const float intervaloRoseira = 2.0f;
@@ -55,7 +56,24 @@ namespace Obstaculos {
     void Roseira::obstaculizar(Entidades::Personagens::Jogador* pJogador) 
     {
         if(pJogador == NULL) return;
-        pJogador->sofrerDano(static_cast<short int>(danosidade));
+        if(danoso) pJogador->sofrerDano(danosidade);
     }   
-    void Roseira::salvar() {}
+void Roseira::salvarDataBuffer()
+{
+    if(buffer == NULL) return;
+
+    Obstaculo::salvarDataBuffer();
+    *buffer << danosidade << ' ';
+}
+
+void Roseira::salvar()
+{
+    std::ofstream arquivo(ARQ_ROSEIRAS, std::ios::app);
+    if(!arquivo) return;
+
+    buffer = &arquivo;
+    salvarDataBuffer();
+    *buffer << '\n';
+    buffer = NULL;
+}
 }

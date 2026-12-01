@@ -18,6 +18,7 @@ namespace Obstaculos {
             void setDano(short int dano);
             void executar();
             void obstaculizar(Entidades::Personagens::Jogador* pJogador);
+            void salvarDataBuffer();
             void salvar();
     };
 }

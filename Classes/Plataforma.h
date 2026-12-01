@@ -7,6 +7,7 @@ namespace Obstaculos {
     {            
         private:
             bool fragil;
+            bool desmoronando;
         
         public:
             Plataforma();

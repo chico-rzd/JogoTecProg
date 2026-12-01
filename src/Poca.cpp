@@ -2,6 +2,7 @@
 #include "Ente.h"
 #include "Jogador.h"
 #include "Constantes.h"
+#include <fstream>
 #include "Gerenciador_Grafico.h"
 #include <SFML/Graphics.hpp>
 
@@ -21,7 +22,13 @@ Poca::Poca(short int dano) : Obstaculo(), danosidade(dano) {
 }
 Poca::~Poca() {};   
 
-void Poca::salvarDataBuffer() {}
+void Poca::salvarDataBuffer()
+{
+    if(buffer == NULL) return;
+
+    Obstaculo::salvarDataBuffer();
+    *buffer << danosidade << ' ';
+}
 
 void Poca::executar() {
     gravitar();
@@ -53,7 +60,16 @@ void Poca::obstaculizar(Entidades::Personagens::Jogador* pJogador)
 
 }
 
-void Poca::salvar() {}
+void Poca::salvar()
+{
+    std::ofstream arquivo(ARQ_POCAS, std::ios::app);
+    if(!arquivo) return;
+
+    buffer = &arquivo;
+    salvarDataBuffer();
+    *buffer << '\n';
+    buffer = NULL;
+}
 
 short int Poca::getDanosidade() const {
     return danosidade;

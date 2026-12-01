@@ -11,12 +11,18 @@ namespace Obstaculos {
         danoso = false;
     }
 
-    void Obstaculo::executar() {}
-    void Obstaculo::salvar() {}
+
+
     
-    void Obstaculo::obstaculizar(Entidades::Personagens::Jogador* pJogador) {}
+
     void Obstaculo::apoiar(Entidades::Entidade* pE) {}
-    void Obstaculo::salvarDataBuffer() {}
+    void Obstaculo::salvarDataBuffer()
+    {
+        if(buffer == NULL) return;
+
+        Entidade::salvarDataBuffer();
+        *buffer << danoso << ' ' << largura << ' ' << altura << ' ' << tempo << ' ';
+    }
 
     void Obstaculo::criaElementos(float largura_, float altura_, sf::Color cor){
         if(pFigura) {
