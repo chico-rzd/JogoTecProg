@@ -1,9 +1,10 @@
 #include "Dia.h"
 #include "Constantes.h"
+#include "Gatao.h"
 
 namespace Fases
 {
-    Dia::Dia() : Fase(), maxInimMedios(4), maxObsMedios(4), pCachorro(NULL), pPoca(NULL)
+    Dia::Dia() : Fase(), maxInimMedios(4), maxObsMedios(4), pCachorro(NULL), pPoca(NULL), maxChefoes(3)
     {
         inicializar();
         criarInimigos();
@@ -15,6 +16,7 @@ namespace Fases
     void Dia::criarInimigos()
     {
         criarInimMedios();
+        
     }
 
     void Dia::criarObstaculos()

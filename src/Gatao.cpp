@@ -1,4 +1,5 @@
 #include "Gatao.h"
+#include "NovelodeLa.h"
 #include "Constantes.h"
 #include <SFML/Graphics.hpp>
 #include "Gerenciador_Grafico.h"
@@ -7,7 +8,7 @@ namespace Entidades
 {
 
     Personagens::Gatao::Gatao(float posX, float posY, float limE, float limD, float vel, int dirc, int n_mal)
-    : Inimigo(posX, posY, limE, limD, vel, dirc, n_mal), pJogador(NULL)
+    : Inimigo(posX, posY, limE, limD, vel, dirc, n_mal), pJogador(NULL), pProjetil(NULL), tempoRecarga(0.0f)
 
     {   
         carregaImagem("assets/gatao.png");
@@ -42,6 +43,27 @@ namespace Entidades
         atualizarFigura();
     }
 
+    void Personagens::Gatao::atirar()
+    {
+        
+        if(pProjetil == NULL || pJogador == NULL) return;
+        if(pJogador->estaMorto()) return;
+
+        tempoRecarga -= pGG->getDeltaTempo();
+        if(tempoRecarga > 0.0f) return;
+        if(pProjetil->getAtivo()) return;
+
+        float dist = pJogador->getPosicaoX() - getPosicaoX();
+        if(std::fabs(dist) > 500.0f) return;
+
+        float direcao = (dist > 0.0f) ? 1.0f : -1.0f;
+        std::cout << "LANCOU" << std::endl;
+        pProjetil->lancar(getPosicaoX(), getPosicaoY() + 40.0f, direcao);
+
+        tempoRecarga = 4.0f;
+
+    }
+
     void Personagens::Gatao::mover() 
     {
         x += velocidade * direcao * pGG->getDeltaTempo();
@@ -64,8 +86,10 @@ namespace Entidades
 
     void Personagens::Gatao::executar()
     {
+        if(!estaVivo()) return;
 
         mover();
+        atirar();
 
     }
 

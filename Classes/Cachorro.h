@@ -20,7 +20,6 @@ namespace Entidades
                 void danificar(Entidades::Personagens::Jogador* p);
                 void mover();
                 void morrer();
-                void pular();
                 void executar();
                 void salvar();
 

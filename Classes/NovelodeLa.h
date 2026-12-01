@@ -1,24 +1,31 @@
 #pragma once
 #include "Entidade.h"
-#include "Jogador.h"
-#include "Gatao.h"
-#include <SFML/Graphics.hpp>
 
 namespace Entidades
 {
-    class NovelodeLa: public Entidade
-    {   
+    namespace Personagens 
+    { 
+        class Jogador; 
+    } 
+
+    class NovelodeLa : public Entidade
+    {
         private:
-            bool ativo;
-            Personagens::Gatao* pGatao;
-            
+            bool  ativo;
+            float velocidadeX;
+            float tempoVida;
+            int   dano;
 
         public:
             NovelodeLa();
             ~NovelodeLa();
 
+            void lancar(float x_, float y_, float direcao);  
+            void colidirJog(Entidades::Personagens::Jogador* pJog);
             void executar();
             void salvar();
 
+            bool getAtivo() const { return ativo; }
+            
     };
 }

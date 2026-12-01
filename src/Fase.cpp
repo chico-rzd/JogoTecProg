@@ -1,6 +1,7 @@
 #include "Fase.h"
 #include "Chao.h"
 #include "Constantes.h"
+#include "Gatao.h"
 #include <cstdlib>
 
 namespace Fases
@@ -132,6 +133,7 @@ namespace Fases
     {
         lista_ents->incluir(pJogador);
         GC->incluirJogador(pJogador);
+
     }
 
     void Fase::criarChao()

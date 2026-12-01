@@ -6,10 +6,12 @@
 #include "Ente.h"
 #include "Rato.h"
 #include "Plataforma.h"
+#include <vector>
 
 namespace Entidades {
     namespace Personagens{
         class Jogador;
+        class Gatao;
     }
     class Chao;
 }

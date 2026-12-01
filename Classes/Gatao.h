@@ -10,12 +10,19 @@ const float RAIO_PERSEGUIR_Y = 200.0f;
 
 namespace Entidades
 {
+    class NovelodeLa;
+
     namespace Personagens
     {
         class Gatao: public Inimigo
         {
             private:
                 Jogador* pJogador;
+                NovelodeLa* pProjetil;
+                float tempoRecarga;
+                
+
+                void atirar();
         
             public:
 
@@ -28,6 +35,7 @@ namespace Entidades
                 void morrer();
                 void executar();
                 void salvar();
+                void setProjetil(NovelodeLa* p) { pProjetil = p; };
 
                 void setJogador(Jogador* j) { pJogador = j; }
                 sf::FloatRect getLimitesEntidade() const;

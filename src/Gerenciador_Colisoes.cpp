@@ -109,7 +109,24 @@ void Gerenciador_Colisoes::tratarColisoesInimigos()
     tratarColisoesInimigos(pJog2);
 }
 
-void Gerenciador_Colisoes::tratarColisoesProjeteis(Entidades::Personagens::Jogador* pJog) {} // A fazer
+void Gerenciador_Colisoes::tratarColisoesProjeteis(Entidades::Personagens::Jogador* pJog) 
+{
+    if(pJog == NULL) return;
+
+    std::set<Entidades::NovelodeLa*>::iterator it;
+
+    for(it = LPs.begin(); it != LPs.end(); ++it)
+    {
+        if((*it)->getAtivo() && verificarColisao(pJog, *it))
+            (*it)->colidirJog(pJog);
+    }
+} 
+
+void Gerenciador_Colisoes::tratarColisoesProjeteis()
+{
+    tratarColisoesProjeteis(pJog1);
+    tratarColisoesProjeteis(pJog2);
+}
 
 void Gerenciador_Colisoes::tratarColisaoChao(Entidades::Personagens::Jogador* pJog)
 {
@@ -177,6 +194,7 @@ void Gerenciador_Colisoes::executar()
     tratarColisaoChao();
     tratarApoios();
     tratarColisoesInimigos();
+    tratarColisoesProjeteis();
 }
 
 }

@@ -2,6 +2,7 @@
 #include "Fase.h"
 #include "Cachorro.h"
 #include "Poca.h"
+#include "Gatao.h"
 
 namespace Fases
 {
@@ -10,9 +11,10 @@ namespace Fases
         private:
             const int maxInimMedios;
             const int maxObsMedios;
+            const int maxChefoes;
             Entidades::Personagens::Cachorro* pCachorro;
             Obstaculos::Poca* pPoca;
-
+            
         protected:
             void criarInimMedios();
             void criarObstMedios();
