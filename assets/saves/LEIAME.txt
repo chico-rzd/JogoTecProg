@@ -1,0 +1,1 @@
+Pasta das jogadas salvas. Nao apague: o jogo grava aqui.

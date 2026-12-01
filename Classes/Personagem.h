@@ -24,7 +24,7 @@ namespace Entidades {
                 virtual void mover()    = 0;
 
                 void setVidas(int n_v) { num_vidas = n_v;};
-                int getVidas() { return num_vidas;}
+                int getVidas() const { return num_vidas;}
  
         };
 

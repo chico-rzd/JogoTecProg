@@ -9,8 +9,14 @@ namespace Entidades {
 
         Personagem::~Personagem() {}
 
-        void Personagem::executar() {}
-        void Personagem::salvar()   {}
-        void Personagem::mover()    {}
+        void Personagem::salvarDataBuffer()
+        {
+            if(buffer == NULL) return;
+
+            Entidade::salvarDataBuffer();
+            *buffer << num_vidas << ' ';
+        }
+
+
     }
 }

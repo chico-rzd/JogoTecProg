@@ -19,8 +19,42 @@ namespace Entidades
 
     void Personagens::Inimigo::morrer()
     {
-        num_vidas  = 0;
+        num_vidas = 0;
+        vetorVelocidade.y = 0.0f;
+        x = -1000.0f;
+        atualizarFigura();
     }
 
-    void Personagens::Inimigo::salvarDataBuffer() {}
+    void Personagens::Inimigo::sofrerDano(int dano)
+    {
+        num_vidas -= dano;
+
+        if(num_vidas <= 0)
+            morrer();
+    }
+
+    void Personagens::Inimigo::patrulhar()
+    {
+        x += velocidade * direcao * pGG->getDeltaTempo();
+
+        if(x >= lim_direita)
+        {
+            x = lim_direita;
+            direcao = -1;
+        }
+        else if(x <= lim_esquerda)
+        {
+            x = lim_esquerda;
+            direcao = 1;
+        }
+    }
+
+    void Personagens::Inimigo::salvarDataBuffer()
+    {
+        if(buffer == NULL) return;
+
+        Personagem::salvarDataBuffer();
+        *buffer << nivel_maldade << ' ' << direcao << ' '
+                << lim_esquerda << ' ' << lim_direita << ' ' << velocidade << ' ';
+    }
 }

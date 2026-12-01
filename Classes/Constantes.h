@@ -16,3 +16,14 @@ const float FOLGA_QUEDA = 20.0f;
 const float Y_ALTO = 205.0f;
 const float Y_MEIO = 380.0f;
 const float Y_DEGRAU = 500.0f;
+
+const float LARGURA_JANELA = 1280.0f;
+
+// um arquivo por classe
+const char* const ARQ_PARTIDA     = "assets/saves/partida.txt";
+const char* const ARQ_JOGADORES   = "assets/saves/jogadores.txt";
+const char* const ARQ_RATOS       = "assets/saves/ratos.txt";
+const char* const ARQ_CACHORROS   = "assets/saves/cachorros.txt";
+const char* const ARQ_PLATAFORMAS = "assets/saves/plataformas.txt";
+const char* const ARQ_POCAS       = "assets/saves/pocas.txt";
+const char* const ARQ_ROSEIRAS    = "assets/saves/roseiras.txt";

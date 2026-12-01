@@ -13,7 +13,13 @@ Entidade::Entidade(float x_, float y_, std::ostream* buff) : Ente(), x(x_), y(y_
 
 Entidade::~Entidade(){}
 
-void Entidade::salvarDataBuffer() {}
+void Entidade::salvarDataBuffer()
+{
+    if(buffer == NULL) return;
+
+    *buffer << id << ' ' << x << ' ' << y << ' '
+            << vetorVelocidade.x << ' ' << vetorVelocidade.y << ' ';
+}
 
 void Entidade::setPosicaoX(float xP) {
     x = xP;

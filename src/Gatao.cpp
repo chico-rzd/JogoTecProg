@@ -64,6 +64,7 @@ namespace Entidades
 
     void Personagens::Gatao::executar()
     {
+        if(!estaVivo()) return;
 
         mover();
 

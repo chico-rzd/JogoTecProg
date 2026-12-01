@@ -19,6 +19,8 @@ namespace Entidades
                         float lim_direita;
                         float velocidade;
 
+                        void patrulhar();
+
                     public: 
                         Inimigo();
                         Inimigo(float posX, float posY, float esq, float dir, float vel, int dirc, int nl_mal);
@@ -30,6 +32,8 @@ namespace Entidades
                         virtual void executar() = 0;
                         virtual void danificar(Entidades::Personagens::Jogador* p) = 0;
                         virtual void morrer();
+                        void sofrerDano(int dano);
+                        int getMaldade() const { return nivel_maldade; }
                         virtual void salvar() = 0;
 
                         bool estaVivo() const { return num_vidas > 0; };
