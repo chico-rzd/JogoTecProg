@@ -14,7 +14,7 @@ namespace Obstaculos {
             ~Roseira(); 
         
         public:
-            float getDano() const;
+            short int getDano() const;
             void setDano(short int dano);
             void executar();
             void obstaculizar(Entidades::Personagens::Jogador* pJogador);

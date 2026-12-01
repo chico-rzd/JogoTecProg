@@ -26,7 +26,7 @@ namespace Obstaculos {
             Obstaculo();    
             ~Obstaculo();
         
-            public:
+        public:
             void salvarDataBuffer();
             virtual void executar() = 0;
             virtual void obstaculizar(Entidades::Personagens::Jogador* pJogador) = 0;

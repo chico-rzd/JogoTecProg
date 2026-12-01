@@ -14,7 +14,7 @@ namespace Fases
             Obstaculos::Poca* pPoca;
             std::vector<Entidades::Personagens::Cachorro*> cachorros;
 
-        protected:
+        private:
             void criarInimMedios();
             void criarObstMedios();
             void criarInimigos();

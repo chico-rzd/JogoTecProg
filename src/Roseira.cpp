@@ -21,7 +21,7 @@ namespace Obstaculos {
     } 
     Roseira::~Roseira() {}
 
-    float Roseira::getDano() const{
+    short int Roseira::getDano() const{
         return danosidade;
     }
     void Roseira::setDano(short int dano) {
