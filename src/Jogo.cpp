@@ -6,9 +6,13 @@
 #include "Constantes.h"
 #include "Gerenciador_Grafico.h"
 #include <stdexcept>
+#include <iostream>
+#include <fstream>
+#include <sstream>
 
-Jogo::Jogo() : pJogador1(NULL), pJogador2(NULL), pFase(NULL), pMenu(NULL),
-               tempoGameOver(0.0f), gameOver(false), faseAtual(1)
+Jogo::Jogo() : pJog1(NULL), pJog2(NULL), pFase(NULL), pMenu(NULL),
+               tempoGameOver(0.0f), gameOver(false), faseAtual(1),
+               pausado(false), pAntes(false), gAntes(false)
 {
     Entidades::Ente::setGG(&GG);
     pMenu = new Entidades::Menu(this);
@@ -22,6 +26,10 @@ Jogo::Jogo() : pJogador1(NULL), pJogador2(NULL), pFase(NULL), pMenu(NULL),
     textoGameOver.setFillColor(sf::Color::Red);
     textoGameOver.setCharacterSize(100);
     textoGameOver.setPosition(400.0f, 300.0f);
+
+    textoInfo.setFont(fonteGameOver);
+    textoInfo.setCharacterSize(26);
+    textoInfo.setFillColor(sf::Color::White);
 }
 
 Jogo::~Jogo()
@@ -38,14 +46,15 @@ void Jogo::iniciarFase(int numJogadores, int fase)
 
     gameOver = false;
     tempoGameOver = 0.0f;
+    pausado = false;
 
     Movimento::Controles controles_WASD = {Movimento::Tecla_W, Movimento::Tecla_S, Movimento::Tecla_A, Movimento::Tecla_D};
-    pJogador1 = new Entidades::Personagens::Jogador(30.0f, 0.0f, controles_WASD, Estilos::PRETO);
+    pJog1 = new Entidades::Personagens::Jogador(30.0f, 0.0f, controles_WASD, Estilos::PRETO);
 
     if(numJogadores == 2)
     {
         Movimento::Controles controles_setas = {Movimento::Seta_cima, Movimento::Seta_baixo, Movimento::Seta_esquerda, Movimento::Seta_direita};
-        pJogador2 = new Entidades::Personagens::Jogador(100.0f, 0.0f, controles_setas, Estilos::VERMELHO);
+        pJog2 = new Entidades::Personagens::Jogador(100.0f, 0.0f, controles_setas, Estilos::VERMELHO);
     }
 
     trocarFase(fase); // cria a fase, posiciona e inclui os jogadores
@@ -63,25 +72,25 @@ void Jogo::trocarFase(int fase)
 
     const float y = Y_ALTO - TAM_JOGADOR - FOLGA_QUEDA;
 
-    if(pJogador1)
+    if(pJog1)
     {
-        pJogador1->setPosicaoX(30.0f);
-        pJogador1->setPosicaoY(y);
-        pFase->incluirJogador(pJogador1);
+        pJog1->setPosicaoX(30.0f);
+        pJog1->setPosicaoY(y);
+        pFase->incluirJogador(pJog1);
     }
 
-    if(pJogador2)
+    if(pJog2)
     {
-        pJogador2->setPosicaoX(100.0f);
-        pJogador2->setPosicaoY(y);
-        pFase->incluirJogador(pJogador2);
+        pJog2->setPosicaoX(100.0f);
+        pJog2->setPosicaoY(y);
+        pFase->incluirJogador(pJog2);
     }
 }
 
 bool Jogo::todosMortos() const
 {
-    bool vivo1 = (pJogador1 != NULL && !pJogador1->estaMorto());
-    bool vivo2 = (pJogador2 != NULL && !pJogador2->estaMorto());
+    bool vivo1 = (pJog1 != NULL && !pJog1->estaMorto());
+    bool vivo2 = (pJog2 != NULL && !pJog2->estaMorto());
     return !vivo1 && !vivo2;
 }
 
@@ -89,8 +98,8 @@ void Jogo::apagarFase()
 {
     if(pFase == NULL) return;
 
-    if(pJogador1) pFase->removerJogador(pJogador1);
-    if(pJogador2) pFase->removerJogador(pJogador2);
+    if(pJog1) pFase->removerJogador(pJog1);
+    if(pJog2) pFase->removerJogador(pJog2);
 
     delete pFase;
     pFase = NULL;
@@ -100,11 +109,11 @@ void Jogo::encerrarFase()
 {
     apagarFase();
 
-    delete pJogador1;
-    pJogador1 = NULL;
+    delete pJog1;
+    pJog1 = NULL;
 
-    delete pJogador2;
-    pJogador2 = NULL;
+    delete pJog2;
+    pJog2 = NULL;
 }
 
 void Jogo::sair() { GG.fecharJanela(); }
@@ -119,37 +128,15 @@ void Jogo::executar()
 
         if(pFase)
         {
-            pFase->executar();
+            tratarTeclas();
 
-            if(!gameOver && todosMortos())
+            if(pausado)
             {
-                textoGameOver.setString("GAME OVER");
-                gameOver = true;
-                tempoGameOver = 3.0f;
+                pFase->desenharTudo();
+                desenharInfo();
             }
-
-            if(gameOver)
-            {
-                GG.desenharTexto(textoGameOver);
-                tempoGameOver -= GG.getDeltaTempo();
-
-                if(tempoGameOver <= 0.0f)
-                {
-                    gameOver = false;
-                    encerrarFase(); // volta ao menu
-                }
-            }
-            else if(pFase->faseConcluida())
-            {
-                if(faseAtual == 1)
-                    trocarFase(2); // Dia -> Noite
-                else
-                {
-                    textoGameOver.setString("VITORIA!");
-                    gameOver = true;
-                    tempoGameOver = 3.0f;
-                }
-            }
+            else
+                atualizarPartida();
         }
         else if(pMenu)
         {
@@ -157,5 +144,95 @@ void Jogo::executar()
         }
 
         GG.mostrarConteudoJanela();
+    }
+}
+
+void Jogo::atualizarPartida()
+{
+    pFase->executar();
+    desenharInfo();
+
+    if(!gameOver && todosMortos())
+    {
+        textoGameOver.setString("GAME OVER");
+        gameOver = true;
+        tempoGameOver = 3.0f;
+    }
+
+    if(gameOver)
+    {
+        GG.desenharTexto(textoGameOver);
+        tempoGameOver -= GG.getDeltaTempo();
+
+        if(tempoGameOver <= 0.0f)
+        {
+            gameOver = false;
+            encerrarFase(); // volta ao menu
+        }
+    }
+    else if(pFase->faseConcluida())
+    {
+        if(faseAtual == 1)
+            trocarFase(2); // Dia -> Noite
+        else
+        {
+            textoGameOver.setString("VITORIA!");
+            gameOver = true;
+            tempoGameOver = 3.0f;
+        }
+    }
+}
+
+void Jogo::tratarTeclas()
+{
+    const bool p = GG.teclaPressionada(Movimento::Tecla_P);
+    const bool g = GG.teclaPressionada(Movimento::Tecla_G);
+
+    if(p && !pAntes && !gameOver)
+        pausado = !pausado;
+
+    if(g && !gAntes && pausado)
+        salvarJogada();
+
+    pAntes = p;
+    gAntes = g;
+}
+
+void Jogo::salvarJogada()
+{
+    try
+    {
+        std::ofstream arquivo(ARQ_PARTIDA);
+        if(!arquivo)
+            throw std::runtime_error(std::string("Erro ao gravar: ") + ARQ_PARTIDA);
+
+        arquivo << faseAtual << ' ' << (pJog2 ? 2 : 1) << '\n';
+        pFase->salvar();
+        std::cout << "Jogada salva." << std::endl;
+    }
+    catch(const std::exception& e)
+    {
+        std::cerr << e.what() << std::endl;
+    }
+}
+
+void Jogo::desenharInfo()
+{
+    std::ostringstream texto;
+
+    if(pJog1)
+        texto << "J1  Vidas: " << pJog1->getVidas() << "  Pontos: " << pJog1->getPontos();
+    if(pJog2)
+        texto << "        J2  Vidas: " << pJog2->getVidas() << "  Pontos: " << pJog2->getPontos();
+
+    textoInfo.setString(texto.str());
+    textoInfo.setPosition(20.0f, 10.0f);
+    GG.desenharTexto(textoInfo);
+
+    if(pausado)
+    {
+        textoInfo.setString("PAUSADO - P continua, G salva");
+        textoInfo.setPosition(430.0f, 320.0f);
+        GG.desenharTexto(textoInfo);
     }
 }

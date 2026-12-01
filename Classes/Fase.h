@@ -28,6 +28,8 @@ namespace Fases
             const int maxPlataformas;
 
             std::vector<sf::FloatRect> faixasEntidades;
+            std::vector<Entidades::Personagens::Rato*> ratos;
+            int numJogadores;
 
         protected:
 
@@ -53,9 +55,11 @@ namespace Fases
             
             
             void removerJogador(Entidades::Personagens::Jogador* pJog);
-            void incluirJogador(Entidades::Personagens::Jogador* pJogador);
+            virtual void incluirJogador(Entidades::Personagens::Jogador* pJogador);
             virtual void executar();   
-            bool faseConcluida() const; 
+            bool faseConcluida() const;
+            void desenharTudo();
+            void salvar();
 
     };
 

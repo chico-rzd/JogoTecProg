@@ -19,8 +19,8 @@ class Jogo {
     private:
 
         Gerenciadores::Gerenciador_Grafico GG;
-        Entidades::Personagens::Jogador* pJogador1;
-        Entidades::Personagens::Jogador* pJogador2;
+        Entidades::Personagens::Jogador* pJog1;
+        Entidades::Personagens::Jogador* pJog2;
         Fases::Fase* pFase;
         Entidades::Menu* pMenu;
         float tempoGameOver;       
@@ -28,6 +28,15 @@ class Jogo {
         sf::Font fonteGameOver;
         sf::Text textoGameOver;
         int faseAtual;
+        bool pausado;
+        bool pAntes;
+        bool gAntes;
+        sf::Text textoInfo;
+
+        void tratarTeclas();
+        void salvarJogada();
+        void desenharInfo();
+        void atualizarPartida();
 
     public:
 

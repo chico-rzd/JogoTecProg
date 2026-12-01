@@ -4,13 +4,16 @@
 #include "Constantes.h"
 #include "Gerenciador_Colisoes.h"
 #include <cstdlib>
+#include <fstream>
 #include <algorithm>
+#include <stdexcept>
+#include <string>
 
 namespace Fases
 {
     Fase::Fase()
         : Ente(), lista_ents(NULL), GC(NULL), pRato(NULL), pChao(NULL),
-          maxInimFaceis(4), minPlataformas(4), maxPlataformas(6), faixasEntidades()
+          maxInimFaceis(4), minPlataformas(4), maxPlataformas(6), faixasEntidades(), ratos(), numJogadores(0)
     {
         lista_ents = new Listas::ListaEntidades();
         GC = new Gerenciadores::Gerenciador_Colisoes();
@@ -45,11 +48,31 @@ namespace Fases
     void Fase::executar()
     {
         lista_ents->executar();
-        pChao->executar();
         GC->executar();
+        desenharTudo();
+    }
+
+    void Fase::desenharTudo()
+    {
         desenhar();
-        pChao->desenhar();
-        lista_ents->desenharEntidades();
+        pChao->executar();
+        lista_ents->percorrer();
+    }
+
+    void Fase::salvar()
+    {
+        const char* arquivos[] = { ARQ_JOGADORES, ARQ_RATOS, ARQ_CACHORROS,
+                                   ARQ_PLATAFORMAS, ARQ_POCAS, ARQ_ROSEIRAS };
+        const int total = sizeof(arquivos) / sizeof(arquivos[0]);
+
+        for(int i = 0; i < total; i++)
+        {
+            std::ofstream limpa(arquivos[i]);
+            if(!limpa)
+                throw std::runtime_error(std::string("Erro ao gravar: ") + arquivos[i]);
+        }
+
+        lista_ents->salvar();
     }
 
     void Fase::criarInimFaceis()
@@ -72,6 +95,7 @@ namespace Fases
 
             lista_ents->incluir(pRato);
             GC->incluirInimigo(pRato);
+            ratos.push_back(pRato);
         }
     }
 
@@ -79,7 +103,7 @@ namespace Fases
     {
         const int n = sortearQntd(minPlataformas, maxPlataformas);
 
-        incluirFaixasEntidades(200.0f, Y_CHAO, 1050.0f, 8);
+        incluirFaixasEntidades(200.0f, Y_CHAO, 1050.0f, 6);
 
         // 4 fixas
         incluirPlataforma(0.0f, Y_ALTO, 757.0f, ESPESSURA_PLATAFORMA);
@@ -124,6 +148,13 @@ namespace Fases
     {
         lista_ents->incluir(pJogador);
         GC->incluirJogador(pJogador);
+
+        numJogadores++;
+
+        // o jogador 1 e alvo de todos; o 2 assume os de indice impar
+        for(size_t i = 0; i < ratos.size(); i++)
+            if(numJogadores == 1 || i % 2 == 1)
+                ratos[i]->setJogador(pJogador);
     }
 
     void Fase::criarChao()

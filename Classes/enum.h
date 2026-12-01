@@ -9,7 +9,8 @@ namespace Movimento  {
     typedef enum  
     {
         Seta_cima, Seta_baixo, Seta_esquerda, Seta_direita,
-        Tecla_W, Tecla_S, Tecla_A, Tecla_D
+        Tecla_W, Tecla_S, Tecla_A, Tecla_D,
+        Tecla_P, Tecla_G
     } Teclas;
 
     typedef struct Controles {

@@ -90,6 +90,11 @@ bool Gerenciador_Grafico::teclaPressionada(Movimento::Teclas t){
         return sf::Keyboard::isKeyPressed(sf::Keyboard::A);
     case Movimento::Tecla_D:
         return sf::Keyboard::isKeyPressed(sf::Keyboard::D);
+
+    case Movimento::Tecla_P:
+        return sf::Keyboard::isKeyPressed(sf::Keyboard::P);
+    case Movimento::Tecla_G:
+        return sf::Keyboard::isKeyPressed(sf::Keyboard::G);
     
     default:
         return false;
