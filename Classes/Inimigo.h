@@ -19,7 +19,8 @@ namespace Entidades
                         float lim_direita;
                         float velocidade;
 
-                        void patrulhar();
+                        void patrulhar(float fator = 1.0f);
+                        bool jogadorPerto(const Jogador* p, float distancia) const;
 
                     public: 
                         Inimigo();

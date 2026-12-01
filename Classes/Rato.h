@@ -1,5 +1,5 @@
 #pragma once
-#include <SFML\Graphics.hpp>
+#include <SFML/Graphics.hpp>
 #include "Inimigo.h"
 #include "Jogador.h"
 #include "Personagem.h"
@@ -15,6 +15,9 @@ namespace Entidades
         {
             private:
                 Jogador* pJogador;
+                float raio;
+                float tempo;
+                bool correndo;
 
             public:
 
@@ -24,11 +27,10 @@ namespace Entidades
                 void danificar(Entidades::Personagens::Jogador* p);
                 void executar();
                 void mover() ;
-                void pular();
-                void morrer();
                 void salvar();
 
                 void setJogador(Jogador* j) { pJogador = j; }
+
                 sf::FloatRect getLimitesEntidade() const;
         
 

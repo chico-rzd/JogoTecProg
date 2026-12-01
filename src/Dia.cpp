@@ -12,6 +12,15 @@ namespace Fases
 
     Dia::~Dia() {}
 
+    void Dia::incluirJogador(Entidades::Personagens::Jogador* pJogador)
+    {
+        Fase::incluirJogador(pJogador);
+
+        for(size_t i = 0; i < cachorros.size(); i++)
+            if(numJogadores == 1 || i % 2 == 1)
+                cachorros[i]->setJogador(pJogador);
+    }
+
     void Dia::criarInimigos()
     {
         criarInimMedios();
@@ -42,6 +51,7 @@ namespace Fases
 
             lista_ents->incluir(pCachorro);
             GC->incluirInimigo(pCachorro);
+            cachorros.push_back(pCachorro);
         }
     }
 

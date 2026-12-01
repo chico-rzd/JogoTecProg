@@ -1,15 +1,20 @@
-#include <SFML\Graphics.hpp>
+#include <SFML/Graphics.hpp>
+#include <fstream>
 #include "Rato.h"
 #include "Constantes.h"
 #include "Gerenciador_Grafico.h"
+
+const float TEMPO_CORRENDO = 1.5f;
+const float TEMPO_PARADO = 0.7f;
 
 namespace Entidades {
 
     Personagens::Rato::Rato(float posX, float posY, float limE, float limD, float vel, int dirc, int n_mal)
     : Inimigo(posX, posY, limE, limD, vel, dirc, n_mal), 
-    pJogador (NULL)
+    pJogador(NULL), raio(200.0f), tempo(0.0f), correndo(true)
     {
 
+        num_vidas = 1;
         carregaImagem("assets/rato.png");
 
         if(pFigura)
@@ -24,52 +29,56 @@ namespace Entidades {
 
     }
 
-    void Personagens::Rato::danificar(Personagens::Jogador* p) 
+    void Personagens::Rato::danificar(Personagens::Jogador* p)
     {
-        if(p == NULL){
-        return;
-        }
-    
-        p->sofrerDano(nivel_maldade);
+        if(p == NULL) return;
 
+        p->sofrerDano(nivel_maldade);
+        p->perderPontos(1);
     }
 
-    void Personagens::Rato::mover() 
+    void Personagens::Rato::mover()
     {
-        x += velocidade * direcao * pGG->getDeltaTempo();
-
-        if (x >= lim_direita)
-        {
-            x = lim_direita;
-            direcao = -1;
-        }
-        else if (x <= lim_esquerda)
-        {
-            x = lim_esquerda;
-            direcao = 1;
-        }
+        if(correndo)
+            patrulhar(jogadorPerto(pJogador, raio) ? 2.5f : 1.0f);
 
         gravitar();
         atualizarFigura();
-
     }
 
-    void Personagens::Rato::morrer()
-    {
-        Inimigo::morrer();
-        x = -1000.0f;
-        atualizarFigura();
-    }
 
-    void Personagens::Rato::executar() 
+
+    void Personagens::Rato::executar()
     {
         if(!estaVivo()) return;
+
+        tempo += pGG->getDeltaTempo();
+
+        if(jogadorPerto(pJogador, raio))
+        {
+            correndo = true;
+            tempo = 0.0f;
+        }
+        else if(tempo >= (correndo ? TEMPO_CORRENDO : TEMPO_PARADO))
+        {
+            correndo = !correndo;
+            tempo = 0.0f;
+        }
+
         mover();
     }
 
     void Personagens::Rato::salvar()
     {
+        if(!estaVivo()) return;
 
+        std::ofstream arquivo(ARQ_RATOS, std::ios::app);
+        if(!arquivo) return;
+
+        buffer = &arquivo;
+        salvarDataBuffer();
+        *buffer << tempo << ' ' << correndo << '\n';
+        buffer = NULL;
     }
 
     sf::FloatRect Personagens::Rato::getLimitesEntidade() const

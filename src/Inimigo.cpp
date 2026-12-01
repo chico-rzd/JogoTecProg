@@ -1,4 +1,6 @@
 #include "Inimigo.h"
+#include "Jogador.h"
+#include <cmath>
 #include "Gerenciador_Grafico.h"
 #include <SFML/Graphics.hpp>
 
@@ -25,6 +27,14 @@ namespace Entidades
         atualizarFigura();
     }
 
+    bool Personagens::Inimigo::jogadorPerto(const Jogador* p, float distancia) const
+    {
+        if(p == NULL || p->estaMorto()) return false;
+
+        return std::fabs(p->getPosicaoX() - x) <= distancia
+            && std::fabs(p->getPosicaoY() - y) <= distancia;
+    }
+
     void Personagens::Inimigo::sofrerDano(int dano)
     {
         num_vidas -= dano;
@@ -33,9 +43,9 @@ namespace Entidades
             morrer();
     }
 
-    void Personagens::Inimigo::patrulhar()
+    void Personagens::Inimigo::patrulhar(float fator)
     {
-        x += velocidade * direcao * pGG->getDeltaTempo();
+        x += velocidade * fator * direcao * pGG->getDeltaTempo();
 
         if(x >= lim_direita)
         {

@@ -12,6 +12,7 @@ namespace Fases
             const int maxObsMedios;
             Entidades::Personagens::Cachorro* pCachorro;
             Obstaculos::Poca* pPoca;
+            std::vector<Entidades::Personagens::Cachorro*> cachorros;
 
         protected:
             void criarInimMedios();
@@ -22,5 +23,7 @@ namespace Fases
         public:
             Dia();
             ~Dia();
+
+            void incluirJogador(Entidades::Personagens::Jogador* pJogador);
     };
 }
