@@ -36,7 +36,8 @@ namespace Entidades {
                 void mover();
                 void morrer();
                 bool estaMorto() const { return morto; }
-                int retornaIdJog();//tirar
+                int getPontos() const { return pontos; }
+                void perderPontos(int pts);
                      
                 void setLentidao(float fator);     
                 void sofrerDano(short int dano); 
@@ -48,6 +49,7 @@ namespace Entidades {
                 Jogador(float x_, float y_, Movimento::Controles control, Estilos::Cores corJog);   
                 ~Jogador();
                 Jogador& operator-=(short int dano);
+                Jogador& operator+=(int pts);
 
         };
 

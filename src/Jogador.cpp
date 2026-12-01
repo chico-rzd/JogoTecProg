@@ -5,6 +5,7 @@
 #include "Constantes.h"
 #include "Ente.h"
 #include "Inimigo.h"
+#include <fstream>
 
 namespace Entidades {
 
@@ -39,15 +40,21 @@ void Personagens::Jogador::colidir(Inimigo* pInimigo)
     sf::FloatRect bJog = getLimitesEntidade();
     sf::FloatRect bIni = pInimigo->getLimitesEntidade();
 
-    float centroYjog = bJog.left + bJog.width / 2.0f;
-    float centroYini = bIni.left + bIni.width / 2.0f;
+    float centroYjog = bJog.top + bJog.height / 2.0f; //ajusta para qual lado o jogador vai
+    float centroYini = bIni.top + bIni.height / 2.0f;
 
-    bool pisou = (centroYjog < centroYini) && ( vetorVelocidade.y > 0.0f);
+    bool pisou = (centroYjog < centroYini) && estaCaindo();
 
     if(pisou)
     {
-        pInimigo->morrer();
-        vetorVelocidade.y = -300.0f;
+        pInimigo->sofrerDano(1);
+        vetorVelocidade.y = -450.0f;
+
+        if(!pInimigo->estaVivo())
+            *this += pInimigo->getMaldade();
+        else if(tempoInvulneravel < 0.5f)
+            tempoInvulneravel = 0.5f;
+
         return;
     }
 
@@ -68,7 +75,6 @@ void Personagens::Jogador::colidir(Inimigo* pInimigo)
     else 
         velocidadeEmpurrao = forca;
 
-   std::cout << "empurrao = " << velocidadeEmpurrao << std::endl;
 
 }
 
@@ -81,17 +87,41 @@ Personagens::Jogador& Personagens::Jogador::operator-=(short int dano)
     return *this;
 }
 
-void Personagens::Jogador::executar() 
+Personagens::Jogador& Personagens::Jogador::operator+=(int pts)
 {
+    pontos += pts;
+    return *this;
+}
+
+void Personagens::Jogador::perderPontos(int pts)
+{
+    pontos -= pts;
+    if(pontos < 0)
+        pontos = 0;
+}
+
+void Personagens::Jogador::executar()
+{
+    if(tempoInvulneravel > 0.0f)
+        tempoInvulneravel -= pGG->getDeltaTempo();
+
     mover();
 }
 
-void Personagens::Jogador::salvar() {}
+void Personagens::Jogador::salvar()
+{
+    std::ofstream arquivo(ARQ_JOGADORES, std::ios::app);
+    if(!arquivo) return;
+
+    buffer = &arquivo;
+    salvarDataBuffer();
+    *buffer << pontos << ' ' << morto << ' ' << tempoInvulneravel << '\n';
+    buffer = NULL;
+}
 
 void Personagens::Jogador::mover() {
 
     vetorVelocidade.x = 0.0f; //zera a cada quadro para não andar infinitamente
-    if(tempoInvulneravel > 0.0f) tempoInvulneravel -= pGG->getDeltaTempo();
 
     const float atrito = 1333.0f;
     float reducao = atrito * pGG->getDeltaTempo();
@@ -118,6 +148,11 @@ void Personagens::Jogador::mover() {
 
     aplicarFisica(); 
     integrarPosicao();
+
+    if(x < 0.0f)
+        x = 0.0f;
+    if(x > LARGURA_JANELA - TAM_JOGADOR)
+        x = LARGURA_JANELA - TAM_JOGADOR;
     
     fatorVelocidade = 1.0f;
     atualizarFigura();
@@ -235,14 +270,11 @@ void Personagens::Jogador::sofrerDano(short int dano)
     *this -= dano;
     tempoInvulneravel = 1.0f;
 
-    std::cout << "Levou dano! Vidas: " << num_vidas << std::endl;
 
     if(num_vidas <= 0)
         morrer();
 
 }
 
-int Personagens::Jogador::retornaIdJog(){
-    return this->id;
-} //teste do id
+
 }
